@@ -2427,6 +2427,18 @@ function tampilkanJadwalMingguan() {
     const grid = document.getElementById("weeklyCalendarGrid");
     const label = document.getElementById("weeklyRangeLabel");
 
+    const konversiMenit = (waktu) => {
+        if (!waktu) return NaN;
+
+        const [jam, menit] = String(waktu).trim().split(":").map(Number);
+
+        if (!Number.isFinite(jam) || !Number.isFinite(menit)) {
+            return NaN;
+        }
+
+        return jam * 60 + menit;
+    };
+  
     if (!grid) return;
 
     const tanggalAkhir = tanggalDenganSelisih(tanggalAwalMinggu, 6);
