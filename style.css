@@ -1,0 +1,8347 @@
+
+/* =====================================
+   EDUTRACK - ACADEMIC MANAGEMENT
+   ===================================== */
+
+:root {
+    --navy: #173653;
+    --blue: #3478c9;
+    --blue-dark: #245b91;
+    --text: #24364b;
+    --muted: #718096;
+    --line: #e1eaf4;
+    --shadow: 0 8px 26px rgba(12, 35, 62, .10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        linear-gradient(rgba(220,235,250,.55), rgba(220,235,250,.55)),
+        url("images/Modern Student Study Dashboard.png") center center / cover fixed;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HEADER */
+
+.hero-heading {
+    min-height: 245px;
+    padding: 48px 20px 85px;
+    text-align: center;
+    color: white;
+    background: transparent;
+    animation: headerAppear .8s ease both;
+}
+
+.hero-heading > p {
+    margin-bottom: 12px;
+    color: #eef6ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.hero-heading h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 500;
+    text-shadow: 0 3px 15px rgba(0,0,0,.3);
+}
+
+.heading-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    margin: 15px 0;
+    color: #ffd77a;
+}
+
+.heading-decoration span {
+    width: 75px;
+    height: 1px;
+    background: rgba(255,255,255,.8);
+}
+
+.hero-heading small {
+    color: #f0f7ff;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* AREA APLIKASI */
+
+.app {
+    width: calc(100% - 70px);
+    max-width: 1550px;
+    min-height: 700px;
+    margin: -55px auto 40px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 20px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 15px 45px rgba(20,55,90,.14);
+}
+
+/* MENU HORIZONTAL LAMA DISEMBUNYIKAN */
+
+.sidebar {
+    display: none;
+}
+
+/* AREA KONTEN */
+
+.content {
+    width: 100%;
+    min-width: 0;
+    min-height: 650px;
+    padding: 28px;
+    background: rgba(255,255,255,.94);
+}
+
+.content > section {
+    width: 100%;
+    animation: pageAppear .35s ease both;
+}
+
+/* NAVIGASI MENU UTAMA */
+
+.page-navigation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.page-navigation button {
+    min-width: 165px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #347fce, #245b91);
+    box-shadow: 0 5px 14px rgba(30,104,185,.18);
+    font-weight: 700;
+}
+
+.page-navigation button:hover {
+    background: #173f68;
+}
+
+/* DAFTAR MENU */
+
+#menuUtama {
+    padding: 25px;
+    border: 1px solid #e1eaf4;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.menu-utama-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.menu-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 65px;
+    padding: 16px 20px;
+    border: 1px solid #e1eaf4;
+    border-radius: 12px;
+    color: #24476d;
+    background: #f5f8fc;
+    text-align: left;
+    transition: .25s ease;
+}
+
+.menu-panel span:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e4effc;
+    font-size: 18px;
+}
+
+.menu-panel strong {
+    flex: 1;
+    font-size: 14px;
+}
+
+.menu-panel span:last-child {
+    font-size: 25px;
+    color: #3478c9;
+}
+
+.menu-panel:hover {
+    transform: translateX(5px);
+    color: white;
+    background: linear-gradient(110deg, #347fce, #245b91);
+    border-color: transparent;
+}
+
+.menu-panel:hover span:last-child {
+    color: white;
+}
+
+.menu-panel:hover span:first-child {
+    background: rgba(255,255,255,.18);
+}
+
+/* JUDUL HALAMAN */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 27px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.page-heading h2 {
+    margin: 5px 0 8px;
+    color: #1d4268;
+    font-size: 27px;
+}
+
+.page-heading p {
+    color: #526b85;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.page-heading #tanggalHariIni {
+    color: #245b91;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.section-label {
+    color: #477ba9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.page-icon {
+    font-size: 34px;
+}
+
+/* STATISTIK DASHBOARD */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    min-height: 135px;
+    padding: 22px;
+    border: 1px solid #e5edf5;
+    border-top: 4px solid #70b6ff;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 5px 17px rgba(20,55,90,.06);
+    transition: .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    color: #526b85;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.stat-card h2 {
+    margin-top: 13px;
+    color: #1e4772;
+    font-size: 32px;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 7px;
+    color: #647b94;
+    font-size: 11px;
+}
+
+.stat-card:nth-child(1) { border-top-color: #70b6ff; }
+.stat-card:nth-child(2) { border-top-color: #ffc66d; }
+.stat-card:nth-child(3) { border-top-color: #6dd6a2; }
+.stat-card:nth-child(4) { border-top-color: #b6a0ff; }
+.stat-card:nth-child(5) { border-top-color: #ff9292; }
+.stat-card:nth-child(6) { border-top-color: #65cbd5; }
+
+/* KARTU DASHBOARD */
+
+.dashboard-card {
+    min-width: 0;
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid #e3ebf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(20,55,90,.06);
+    transition: .2s ease;
+}
+
+.dashboard-card h2,
+.dashboard-card h3 {
+    margin-bottom: 15px;
+    color: #24476d;
+    font-size: 17px;
+}
+
+.dashboard-card p,
+.dashboard-card small {
+    color: #526b85;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 5px 0 0;
+}
+
+.section-icon {
+    font-size: 24px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.dashboard-grid .dashboard-card {
+    margin-bottom: 0;
+}
+
+/* AKTIVITAS TUJUH HARI */
+
+.week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.week-day {
+    display: flex;
+    min-height: 100px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 5px;
+    border: 1px solid #dceaf9;
+    border-radius: 12px;
+    background: #f3f7fc;
+    transition: .2s ease;
+}
+
+.week-day:hover {
+    transform: translateY(-3px);
+    background: #e7f2ff;
+}
+
+.week-day span {
+    color: #526b85;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.week-day strong {
+    color: #24476d;
+    font-size: 22px;
+}
+
+.week-day small {
+    color: #3478c9;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.week-day.active-day {
+    background: linear-gradient(145deg, #347fce, #174b82);
+    border-color: #9acbff;
+}
+
+.week-day.active-day span,
+.week-day.active-day strong,
+.week-day.active-day small {
+    color: white;
+}
+
+/* ITEM TUGAS DAN AKTIVITAS */
+
+.dashboard-task-item {
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #dceaf9;
+    border-radius: 12px;
+    background: #f7faff;
+    transition: .2s ease;
+}
+
+.dashboard-task-item:hover {
+    transform: translateX(3px);
+    background: #eaf3fd;
+}
+
+.dashboard-task-item strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #244f7a;
+}
+
+.dashboard-task-item p {
+    margin: 5px 0;
+    color: #526b85;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dashboard-task-item small {
+    color: #647b94;
+    font-size: 11px;
+}
+
+#aktivitasTerakhir {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#aktivitasTerakhir .dashboard-task-item {
+    margin: 0;
+    border-left: 3px solid #78bdff;
+}
+
+/* PROGRESS */
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+    margin: 13px 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e1eaf4;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3478c9, #70c7e5);
+    transition: width .6s ease;
+}
+
+#progressTugas strong {
+    color: #244f7a;
+    font-size: 25px;
+}
+
+/* HALAMAN JADWAL, TUGAS, CATATAN, PROFIL */
+
+.content > section.card {
+    padding: 28px;
+    border: 1px solid #e3ebf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.content > section.card > h2 {
+    color: #1c426b;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.content > section.card > p {
+    color: #526b85;
+    margin-bottom: 23px;
+}
+
+/* FORM */
+
+.schedule-form {
+    padding: 23px;
+    border: 1px solid #dceaf9;
+    border-radius: 14px;
+    background: #f7faff;
+}
+
+.schedule-form label,
+#profil label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #43566e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.schedule-form input,
+.schedule-form select,
+.schedule-form textarea,
+#cariTugas,
+#filterStatusTugas,
+#filterPrioritasTugas,
+#urutkanTugas {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border: 1px solid #d8e2ef;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.schedule-form textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.schedule-form input:focus,
+.schedule-form select:focus,
+.schedule-form textarea:focus,
+#catatanInput:focus,
+#cariTugas:focus,
+#filterStatusTugas:focus,
+#filterPrioritasTugas:focus,
+#urutkanTugas:focus {
+    border-color: #438bd3;
+    box-shadow: 0 0 0 3px rgba(67,139,211,.13);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-row > div {
+    min-width: 0;
+}
+
+/* TOMBOL */
+
+button:not(.menu-panel) {
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 9px;
+    color: white;
+    background: #2f70b7;
+    font-size: 13px;
+    font-weight: 650;
+    transition: .2s ease;
+}
+
+button:not(.menu-panel):hover {
+    background: #20578f;
+    transform: translateY(-1px);
+}
+
+.schedule-form button {
+    width: 100%;
+    margin-top: 13px;
+    padding: 14px;
+}
+
+.schedule-result {
+    margin-top: 28px;
+}
+
+.schedule-result h3 {
+    margin-bottom: 17px;
+    color: #294768;
+    font-size: 18px;
+}
+
+/* DAFTAR JADWAL */
+
+#daftarJadwal {
+    list-style: none;
+    padding: 0;
+    margin-top: 18px;
+}
+
+#daftarJadwal .schedule-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #dceaf9;
+    border-left: 5px solid #3979c9;
+    border-radius: 13px;
+    background: #f8faff;
+    line-height: 1.7;
+}
+
+#daftarJadwal .schedule-item h3 {
+    color: #24476d;
+    font-size: 18px;
+}
+
+#daftarJadwal .schedule-item p {
+    color: #526b85;
+    font-size: 14px;
+}
+
+#daftarJadwal .schedule-item button {
+    align-self: flex-start;
+    margin: 7px 7px 0 0;
+}
+
+#daftarJadwal .schedule-item button:last-child {
+    background: #d94d55;
+}
+
+/* RINGKASAN TUGAS */
+
+.task-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.task-summary > div {
+    padding: 16px;
+    border: 1px solid #dceaf9;
+    border-radius: 12px;
+    background: #f5f8fd;
+}
+
+.task-summary span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.task-summary strong {
+    color: #245b91;
+    font-size: 23px;
+}
+
+/* DAFTAR TUGAS */
+
+#daftarTugas {
+    list-style: none;
+    padding: 0;
+    margin-top: 18px;
+}
+
+#daftarTugas .task-card,
+#daftarTugas li {
+    padding: 21px;
+    margin-bottom: 15px;
+    border: 1px solid #dceaf9;
+    border-left: 5px solid #3979c9;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 13px rgba(30,60,100,.05);
+}
+
+.task-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.task-card h3 {
+    margin: 0 0 7px;
+    color: #243f60;
+    font-size: 18px;
+}
+
+.task-course {
+    color: #718096;
+    font-size: 13px;
+}
+
+.task-description {
+    margin: 9px 0;
+    color: #526b85;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.task-priority {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    color: #315c9c;
+    background: #eaf2ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.task-details {
+    padding-top: 13px;
+    margin-top: 13px;
+    border-top: 1px solid #edf1f7;
+    color: #526078;
+    line-height: 1.8;
+}
+
+.task-details p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.task-actions button {
+    padding: 9px 14px;
+}
+
+.task-completed {
+    background: #f4faf6 !important;
+    border-left-color: #28a36a !important;
+}
+
+.task-completed h3 {
+    text-decoration: line-through;
+}
+
+/* STATUS DEADLINE */
+
+.deadline-status {
+    display: inline-block;
+    min-width: 100px;
+    padding: 6px 11px;
+    margin-top: 7px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.deadline-aman {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.deadline-segera {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.deadline-terlambat {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.deadline-selesai {
+    color: #1e40af;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+/* CATATAN */
+
+#catatanInput {
+    width: 100%;
+    min-height: 175px;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #d8e2ef;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+#catatan > button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+}
+
+#daftarCatatan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin-top: 22px;
+}
+
+#daftarCatatan li {
+    padding: 17px;
+    border: 1px solid #dceaf9;
+    border-left: 5px solid #3979c9;
+    border-radius: 12px;
+    background: #f8faff;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#daftarCatatan li button {
+    display: block;
+    margin-top: 10px;
+    background: #d94d55;
+}
+
+/* PROFIL */
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.profile-info > div {
+    padding: 19px;
+    border: 1px solid #dceaf9;
+    border-radius: 12px;
+    background: #f3f7fd;
+}
+
+.profile-info label {
+    margin: 0 0 7px;
+    color: #718096;
+}
+
+.profile-info p {
+    color: #1e3a8a;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ANIMASI */
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes headerAppear {
+    from { opacity: .7; }
+    to { opacity: 1; }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .app {
+        width: calc(100% - 30px);
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
+
+/* HP */
+
+@media (max-width: 600px) {
+    .hero-heading {
+        min-height: 245px;
+        padding: 48px 20px 85px;
+    }
+
+    .hero-heading h1 {
+        font-size: 35px;
+    }
+
+    .hero-heading > p {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .app {
+        width: calc(100% - 18px);
+        margin-top: -40px;
+        border-radius: 15px;
+    }
+
+    .content {
+        padding: 14px;
+    }
+
+    .page-navigation button {
+        width: 100%;
+    }
+
+    #menuUtama {
+        padding: 17px;
+    }
+
+    .menu-panel {
+        min-height: 60px;
+        padding: 13px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .page-heading h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 115px;
+        padding: 14px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 16px;
+    }
+
+    .week-strip {
+        gap: 4px;
+    }
+
+    .week-day {
+        min-height: 80px;
+        padding: 8px 2px;
+        gap: 6px;
+    }
+
+    .week-day span {
+        font-size: 9px;
+    }
+
+    .week-day strong {
+        font-size: 17px;
+    }
+
+    .week-day small {
+        font-size: 8px;
+    }
+
+    .content > section.card {
+        padding: 17px;
+    }
+
+    .form-row,
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
+
+    .task-summary {
+        gap: 6px;
+    }
+
+    .task-summary > div {
+        padding: 10px;
+    }
+
+    .task-summary span {
+        font-size: 10px;
+    }
+
+    .task-summary strong {
+        font-size: 18px;
+    }
+}
+
+/* KURANGI ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - DROPDOWN MENU UTAMA
+   ===================================== */
+
+.page-navigation {
+    position: relative;
+    width: 100%;
+    margin-bottom: 22px;
+    z-index: 20;
+}
+
+#btnBukaMenu {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 13px;
+    background: #173653;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(23, 54, 83, 0.13);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#btnBukaMenu:hover {
+    background: #214d73;
+    transform: translateY(-1px);
+}
+
+#ikonMenu {
+    font-size: 19px;
+    margin-left: auto;
+}
+
+/* PANEL DROPDOWN */
+
+.menu-dropdown {
+    width: 100%;
+    margin-top: 9px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #dce6ef;
+    border-radius: 13px;
+    box-shadow: 0 10px 25px rgba(23, 54, 83, 0.12);
+    animation: menuTurun 0.22s ease;
+}
+
+/* ITEM MENU */
+
+.menu-panel {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    margin: 2px 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #173653;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.menu-panel strong {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu-panel span {
+    font-size: 17px;
+}
+
+.menu-panel:hover {
+    background: #edf4fa;
+    padding-left: 20px;
+}
+
+/* ANIMASI MENU */
+
+@keyframes menuTurun {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 600px) {
+    .page-navigation {
+        margin-bottom: 16px;
+    }
+
+    #btnBukaMenu {
+        padding: 13px 15px;
+    }
+
+    .menu-panel {
+        padding: 13px 12px;
+    }
+}
+
+
+
+/* =====================================
+   EDUTRACK - MODERN SIDEBAR DASHBOARD
+   ===================================== */
+
+/* LAYOUT DESKTOP */
+@media (min-width: 651px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        overflow: hidden;
+    }
+
+    /* Area utama aplikasi */
+    .app {
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 20px;
+
+        width: calc(100% - 70px);
+        max-width: 1550px;
+
+        height: calc(100vh - 190px);
+        min-height: 0;
+
+        margin: -55px auto 0;
+        padding: 0;
+
+        overflow: hidden;
+        align-items: stretch;
+
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* SIDEBAR KIRI */
+    .sidebar {
+        display: flex !important;
+        flex-direction: column;
+
+        position: relative;
+        top: 0;
+
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+
+        padding: 22px 15px;
+        margin: 0;
+
+        overflow: hidden;
+
+        background: #ffffff;
+        border: 1px solid #e3ebf5;
+        border-radius: 16px;
+        box-shadow: 0 6px 22px rgba(23, 54, 83, .08);
+    }
+
+    /* IDENTITAS EDUTRACK */
+    .sidebar-brand {
+        flex-shrink: 0;
+        padding: 5px 10px 20px;
+        margin: 0 0 18px;
+        border-bottom: 1px solid #e8eef5;
+    }
+
+    .sidebar-brand h2 {
+        color: #173653;
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    .sidebar-brand p {
+        color: #8293a5;
+        font-size: 11px;
+    }
+
+    /* AREA MENU */
+    .sidebar-menu {
+        display: block;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+
+        margin: 0;
+        padding: 0 4px 0 0;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+        transform: none;
+    }
+
+    /* TOMBOL MENU UTAMA */
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        padding: 14px 12px;
+        margin: 0;
+
+        color: #ffffff;
+        background: #173653;
+        border-radius: 10px;
+    }
+
+    .menu-toggle strong {
+        flex: 1;
+    }
+
+    /* DAFTAR PANEL */
+    .menu-dropdown {
+        width: 100%;
+        margin-top: 10px;
+        padding: 5px;
+        background: #f5f8fc;
+        border-radius: 10px;
+    }
+
+    .menu-panel {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        padding: 13px 10px;
+        margin: 3px 0;
+
+        color: #425b72;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        text-align: left;
+        transition: .2s ease;
+    }
+
+    .menu-panel strong {
+        flex: 1;
+        font-size: 12px;
+    }
+
+    .menu-panel:hover,
+    .menu-panel.active {
+        color: #173653;
+        background: #e5eff9;
+        padding-left: 14px;
+    }
+
+    /* KONTEN KANAN */
+    .content {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        padding: 26px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        background: #ffffff;
+        border: 1px solid #e3ebf5;
+        border-radius: 16px;
+        box-shadow: 0 6px 22px rgba(23, 54, 83, .08);
+    }
+
+    /* SCROLLBAR */
+    .sidebar-menu::-webkit-scrollbar,
+    .content::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb,
+    .content::-webkit-scrollbar-thumb {
+        background: #cbd8e5;
+        border-radius: 10px;
+    }
+}
+
+/* TABLET */
+@media (min-width: 651px) and (max-width: 900px) {
+    .app {
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 14px;
+        width: calc(100% - 30px);
+    }
+
+    .content {
+        padding: 18px;
+    }
+}
+
+/* HP */
+@media (max-width: 650px) {
+
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    .app {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: calc(100% - 18px);
+        height: auto;
+        min-height: 0;
+        margin: -40px auto 25px;
+        gap: 12px;
+        overflow: visible;
+    }
+
+    .sidebar {
+        display: flex !important;
+        flex-direction: column;
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 17px;
+        overflow: visible;
+    }
+
+    .sidebar-menu {
+        flex: initial;
+        overflow: visible;
+    }
+
+    .content {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 16px;
+        overflow: visible;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - SIDEBAR REFINEMENT
+   ===================================== */
+
+/* Identitas EduTrack */
+.sidebar-brand {
+    padding: 8px 12px 22px !important;
+    margin-bottom: 22px !important;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    color: #173653;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.sidebar-brand p {
+    margin: 5px 0 0;
+    color: #8293a6;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+/* Tombol Menu Utama */
+.menu-toggle {
+    min-height: 48px;
+    padding: 0 14px !important;
+    background: #173653 !important;
+    border: 1px solid #173653 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 5px 12px rgba(23, 54, 83, 0.13);
+}
+
+.menu-toggle strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Daftar menu */
+.menu-dropdown {
+    margin-top: 12px !important;
+    padding: 7px !important;
+    background: #f7f9fc !important;
+    border: 1px solid #edf1f6;
+    border-radius: 12px !important;
+}
+
+.menu-panel {
+    position: relative;
+    min-height: 44px;
+    padding: 0 11px !important;
+    margin: 4px 0 !important;
+    border-radius: 9px !important;
+    color: #60748a !important;
+    transition: all 0.2s ease;
+}
+
+.menu-panel span {
+    width: 22px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.menu-panel strong {
+    font-size: 12px !important;
+    font-weight: 550;
+}
+
+/* Menu aktif */
+.menu-panel.active {
+    color: #245f9b !important;
+    background: #e6f0fb !important;
+    font-weight: 700;
+    padding-left: 14px !important;
+}
+
+.menu-panel.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    background: #3478c9;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Efek saat diarahkan */
+.menu-panel:hover:not(.active) {
+    color: #245f9b !important;
+    background: #edf3fa !important;
+}
+
+
+/* =====================================
+   EDUTRACK - DASHBOARD REFINEMENT
+   ===================================== */
+
+/* Judul dashboard */
+.dashboard-content {
+    width: 100%;
+}
+
+.dashboard-content h2 {
+    color: #173653;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Kartu statistik */
+.dashboard-content .stat-card,
+.dashboard-content .summary-card {
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(23, 54, 83, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-content .stat-card:hover,
+.dashboard-content .summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 54, 83, 0.08);
+}
+
+/* Angka statistik */
+.dashboard-content .stat-card h3,
+.dashboard-content .summary-card h3 {
+    color: #173653;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+/* Keterangan statistik */
+.dashboard-content .stat-card p,
+.dashboard-content .summary-card p {
+    color: #8190a2;
+    font-size: 12px;
+}
+
+/* Panel informasi dashboard */
+.dashboard-content .dashboard-card,
+.dashboard-content .activity-card {
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(23, 54, 83, 0.04);
+}
+
+/* Judul panel */
+.dashboard-content .dashboard-card h3,
+.dashboard-content .activity-card h3 {
+    color: #173653;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Progress tugas */
+.dashboard-content progress {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    background: #eaf0f6;
+}
+
+.dashboard-content progress::-webkit-progress-bar {
+    background: #eaf0f6;
+    border-radius: 20px;
+}
+
+.dashboard-content progress::-webkit-progress-value {
+    background: #3478c9;
+    border-radius: 20px;
+}
+
+/* Strip tanggal */
+#stripHari {
+    gap: 8px;
+}
+
+/* Aktivitas terakhir */
+#aktivitasTerakhir {
+    color: #60748a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   EDUTRACK - FORM & CONTENT REFINEMENT
+   ===================================== */
+
+/* Panel halaman */
+.content > section.card {
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(23, 54, 83, 0.045);
+}
+
+/* Judul halaman */
+.content > section.card h2 {
+    color: #173653;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+/* Label form */
+.content label {
+    display: block;
+    margin-bottom: 7px;
+    color: #425b72;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Input, pilihan, dan area teks */
+.content input,
+.content select,
+.content textarea {
+    width: 100%;
+    padding: 11px 13px;
+    color: #24364b;
+    background: #fbfcfe;
+    border: 1px solid #dfe7f0;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.content input:focus,
+.content select:focus,
+.content textarea:focus {
+    background: #ffffff;
+    border-color: #3478c9;
+    box-shadow: 0 0 0 3px rgba(52, 120, 201, 0.10);
+}
+
+/* Tombol utama */
+.content button {
+    border-radius: 9px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+/* Area daftar */
+#daftarJadwal,
+#daftarTugas,
+#daftarCatatan {
+    margin-top: 20px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 650px) {
+    .content > section.card h2 {
+        font-size: 20px;
+    }
+
+    .content input,
+    .content select,
+    .content textarea {
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - SCHEDULE CARD DESIGN
+   ===================================== */
+
+#daftarJadwal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.schedule-item {
+    position: relative;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(23, 54, 83, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 54, 83, 0.08);
+}
+
+.schedule-item h3 {
+    margin: 0 0 15px;
+    color: #173653;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.schedule-item p {
+    margin: 9px 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.schedule-item p:nth-of-type(2) {
+    color: #3478c9;
+    font-weight: 650;
+}
+
+.schedule-item button {
+    padding: 8px 14px;
+    margin: 12px 6px 0 0;
+    border: 1px solid #dce7f2;
+    border-radius: 8px;
+    color: #3478c9;
+    background: #f1f6fc;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.schedule-item button:hover {
+    color: #ffffff;
+    background: #3478c9;
+    border-color: #3478c9;
+}
+
+.schedule-item button:last-child {
+    color: #d65b5b;
+    background: #fff5f5;
+    border-color: #f5dddd;
+}
+
+.schedule-item button:last-child:hover {
+    color: #ffffff;
+    background: #d65b5b;
+    border-color: #d65b5b;
+}
+
+/* Responsif */
+@media (max-width: 850px) {
+    #daftarJadwal {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - TASK CARD DESIGN
+   ===================================== */
+
+#daftarTugas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.task-card {
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(23, 54, 83, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 54, 83, 0.08);
+}
+
+.task-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-card-header h3 {
+    margin: 0 0 7px;
+    color: #173653;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.task-course {
+    margin: 0 0 8px;
+    color: #3478c9;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.task-description {
+    margin: 0;
+    color: #8190a2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.task-priority {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    color: #8b6b22;
+    background: #fff7df;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.task-details {
+    margin-top: 17px;
+    padding: 13px;
+    background: #f7f9fc;
+    border-radius: 10px;
+}
+
+.task-details p {
+    margin: 6px 0;
+    color: #62758a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.deadline-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px !important;
+    font-weight: 700;
+}
+
+.deadline-aman {
+    color: #287a55 !important;
+    background: #e9f7ef;
+}
+
+.deadline-segera {
+    color: #a56a16 !important;
+    background: #fff3dc;
+}
+
+.deadline-terlambat {
+    color: #bd4444 !important;
+    background: #fdecec;
+}
+
+.deadline-selesai {
+    color: #287a55 !important;
+    background: #e9f7ef;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.task-actions button {
+    padding: 8px 11px;
+    color: #3478c9;
+    background: #edf4fc;
+    border: 1px solid #dfebf8;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.task-actions button:hover {
+    color: #ffffff;
+    background: #3478c9;
+}
+
+.task-completed {
+    opacity: 0.75;
+    background: #fafcfe;
+}
+
+.task-completed .task-card-header h3 {
+    text-decoration: line-through;
+    color: #8293a6;
+}
+
+/* Tampilan layar lebih kecil */
+@media (max-width: 850px) {
+    #daftarTugas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - ACADEMIC NOTES DESIGN
+   ===================================== */
+
+#daftarCatatan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+    padding: 0;
+    list-style: none;
+}
+
+#daftarCatatan li {
+    position: relative;
+    min-height: 110px;
+    padding: 18px 18px 55px;
+    color: #425b72;
+    background: #f8fbff;
+    border: 1px solid #e4edf7;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 12px rgba(23, 54, 83, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#daftarCatatan li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(23, 54, 83, 0.07);
+}
+
+#daftarCatatan li button {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    padding: 7px 12px;
+    color: #c65353;
+    background: #fff0f0;
+    border: 1px solid #f4dddd;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#daftarCatatan li button:hover {
+    color: #ffffff;
+    background: #c65353;
+    border-color: #c65353;
+}
+
+/* Responsif */
+@media (max-width: 850px) {
+    #daftarCatatan {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - PROFILE DESIGN
+   ===================================== */
+
+#profil {
+    min-height: 350px;
+}
+
+#profil .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f1f7fd, #ffffff);
+    border: 1px solid #e2ebf5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(23, 54, 83, 0.05);
+}
+
+#profil .profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3478c9, #173653);
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+#profil .profile-information {
+    flex: 1;
+    min-width: 0;
+}
+
+#profil .profile-information h3 {
+    margin: 0 0 5px;
+    color: #173653;
+    font-size: 19px;
+}
+
+#profil .profile-information p {
+    margin: 5px 0;
+    color: #718096;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#profil .profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+#profil .profile-detail-item {
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 12px;
+}
+
+#profil .profile-detail-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: #8998a9;
+    font-size: 11px;
+}
+
+#profil .profile-detail-item strong {
+    color: #284761;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 650px) {
+    #profil .profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #profil .profile-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   DASHBOARD - JADWAL KULIAH HARI INI
+   ===================================== */
+
+#jadwalHariIni {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#jadwalHariIni .dashboard-task-item {
+    padding: 16px;
+    background: #f6f9fd;
+    border: 1px solid #e3ebf5;
+    border-left: 4px solid #3478c9;
+    border-radius: 11px;
+    transition: all 0.2s ease;
+}
+
+#jadwalHariIni .dashboard-task-item:hover {
+    background: #edf4fc;
+    transform: translateY(-2px);
+}
+
+#jadwalHariIni .dashboard-task-item strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #173653;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#jadwalHariIni .dashboard-task-item p {
+    margin: 6px 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#jadwalHariIni > p {
+    padding: 15px;
+    color: #8190a2;
+    background: #f7f9fc;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   EDUTRACK - STATISTIK DASHBOARD
+   ===================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.dashboard-stats .stat-card {
+    position: relative;
+    min-height: 120px;
+    padding: 19px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(23, 54, 83, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stats .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 54, 83, 0.09);
+}
+
+.dashboard-stats .stat-card span {
+    display: block;
+    margin-bottom: 12px;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dashboard-stats .stat-card h2 {
+    margin: 0 0 7px;
+    color: #173653;
+    font-size: 29px;
+    font-weight: 750;
+}
+
+.dashboard-stats .stat-card small {
+    color: #91a0b1;
+    font-size: 10px;
+}
+
+.dashboard-stats .stat-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55px;
+    height: 55px;
+    background: #edf4fc;
+    border-radius: 0 0 0 50px;
+    z-index: 0;
+}
+
+@media (max-width: 900px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - KALENDER MINGGUAN
+   ===================================== */
+
+.week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.week-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95px;
+    padding: 12px 5px;
+    background: #f7f9fc;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.week-day span {
+    margin-bottom: 10px;
+    color: #8190a2;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.week-day strong {
+    color: #173653;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.week-day small {
+    margin-top: 7px;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.week-day:hover {
+    background: #edf4fc;
+    border-color: #cbdced;
+    transform: translateY(-2px);
+}
+
+.week-day.active-day {
+    background: #173653;
+    border-color: #173653;
+    box-shadow: 0 5px 14px rgba(23, 54, 83, 0.15);
+}
+
+.week-day.active-day span,
+.week-day.active-day strong {
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .week-strip {
+        gap: 5px;
+    }
+
+    .week-day {
+        min-height: 78px;
+        padding: 8px 2px;
+    }
+
+    .week-day strong {
+        font-size: 16px;
+    }
+
+    .week-day span {
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - KARTU INFORMASI DASHBOARD
+   ===================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin: 20px 0;
+    align-items: stretch;
+}
+
+.dashboard-grid .dashboard-card,
+.content .dashboard-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(23, 54, 83, 0.04);
+}
+
+.dashboard-grid .dashboard-card h2,
+.content .dashboard-card h2 {
+    margin: 0 0 17px;
+    color: #173653;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-task-item {
+    padding: 13px;
+    margin-bottom: 10px;
+    background: #f7f9fc;
+    border: 1px solid #edf1f6;
+    border-radius: 10px;
+}
+
+.dashboard-task-item:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-task-item strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #284761;
+    font-size: 12px;
+}
+
+.dashboard-task-item p {
+    margin: 5px 0;
+    color: #8190a2;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.dashboard-task-item small {
+    display: block;
+    margin-top: 8px;
+    color: #3478c9;
+    font-size: 10px;
+}
+
+#progressTugas > p {
+    margin: 0 0 12px;
+    color: #3478c9;
+    font-size: 13px;
+}
+
+#progressTugas .progress-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #eaf0f6;
+    border-radius: 20px;
+}
+
+#progressTugas .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3478c9, #6ba3df);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progressTugas small {
+    display: block;
+    margin-top: 12px;
+    color: #8190a2;
+    font-size: 11px;
+}
+
+@media (max-width: 750px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   EDUTRACK - HEADER DASHBOARD
+   ===================================== */
+
+.dashboard-content .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.dashboard-content .page-heading h2 {
+    margin: 7px 0;
+    color: #173653;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.dashboard-content .page-heading p {
+    margin: 5px 0;
+    color: #8190a2;
+    font-size: 12px;
+}
+
+.dashboard-content .section-label {
+    color: #3478c9;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+#tanggalHariIni {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    color: #3478c9 !important;
+    background: #edf4fc;
+    border: 1px solid #dce9f7;
+    border-radius: 9px;
+    font-size: 11px !important;
+    font-weight: 650;
+    text-align: center;
+}
+
+/* =====================================
+   EDUTRACK - AKTIVITAS TERAKHIR
+   ===================================== */
+
+#aktivitasTerakhir {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#aktivitasTerakhir .dashboard-task-item {
+    position: relative;
+    padding: 13px 15px 13px 19px;
+    margin: 0;
+    background: #f8fafd;
+    border: 1px solid #e8eef5;
+    border-radius: 10px;
+}
+
+#aktivitasTerakhir .dashboard-task-item::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 0;
+    width: 3px;
+    background: #3478c9;
+    border-radius: 0 5px 5px 0;
+}
+
+#aktivitasTerakhir .dashboard-task-item p {
+    margin: 0 0 5px;
+    color: #425b72;
+    font-size: 12px;
+}
+
+#aktivitasTerakhir .dashboard-task-item small {
+    color: #91a0b1;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-content .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-content .page-heading h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* =====================================
+   PENGINGAT DEADLINE TUGAS
+   ===================================== */
+
+.deadline-notification {
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 20px 22px;
+    background: #f5f9ff;
+    border: 1px solid #dce9f8;
+    border-left: 4px solid #3478c9;
+    border-radius: 13px;
+}
+
+.deadline-notification h3 {
+    margin: 0 0 15px;
+    color: #173653;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#daftarNotifikasi {
+    display: grid;
+    gap: 10px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #e5edf5;
+    border-radius: 9px;
+}
+
+.notification-item strong {
+    color: #284761;
+    font-size: 12px;
+}
+
+.notification-item small {
+    width: 100%;
+    color: #8293a6;
+    font-size: 11px;
+}
+
+.notification-item .deadline-aman {
+    color: #287a55;
+    background: #e9f7ef;
+}
+
+.notification-item .deadline-segera {
+    color: #a56a16;
+    background: #fff3dc;
+}
+
+.notification-item .deadline-terlambat {
+    color: #bd4444;
+    background: #fdecec;
+}
+
+@media (max-width: 650px) {
+    .deadline-notification {
+        padding: 16px;
+    }
+}
+
+
+/* BADGE JUMLAH NOTIFIKASI */
+
+.deadline-notification h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#jumlahNotifikasi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 7px;
+    color: #fff;
+    background: #3478c9;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* HEADER PENGINGAT DEADLINE */
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.notification-heading h3 {
+    margin: 0;
+}
+
+.notification-heading button {
+    padding: 8px 12px;
+    color: #3478c9;
+    background: #eaf3fd;
+    border: 1px solid #dce9f8;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.notification-heading button:hover {
+    color: #fff;
+    background: #3478c9;
+}
+
+/* =====================================
+   WARNA PRIORITAS TUGAS
+   ===================================== */
+
+.task-priority.priority-tinggi {
+    color: #b42318;
+    background: #fee4e2;
+}
+
+.task-priority.priority-sedang {
+    color: #946200;
+    background: #fff3cd;
+}
+
+.task-priority.priority-rendah {
+    color: #18794e;
+    background: #dcfce7;
+}
+
+/* =====================================
+   PROGRESS RINGKASAN TUGAS
+   ===================================== */
+
+.task-progress-summary {
+    background: #f7faff;
+    border: 1px solid #e1eaf5;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.task-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #173653;
+}
+
+.task-progress-heading span {
+    color: #3478c9;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.task-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2eaf3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+#barProgressTugas {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #3478c9, #65a5ed);
+    border-radius: 20px;
+    transition: width 0.6s ease-in-out;
+    box-shadow: 0 0 8px rgba(52, 120, 201, 0.25);
+}
+
+#barProgressTugas[style*="100%"] {
+    background: linear-gradient(90deg, #16a36a, #42c98b);
+    box-shadow: 0 0 10px rgba(22, 163, 106, 0.3);
+}
+
+#keteranganProgressTugas {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   EDUTRACK - DARK MODE REVISI
+   ===================================== */
+
+body.dark-mode {
+    background: #111827;
+    color: #e5eaf2;
+}
+
+/* HEADER */
+body.dark-mode .hero-heading {
+    background: #172338;
+    color: #ffffff;
+}
+
+/* SIDEBAR */
+body.dark-mode .sidebar {
+    background: #172338;
+    border-color: #293a52;
+}
+
+body.dark-mode .sidebar-brand h2,
+body.dark-mode .sidebar-brand p {
+    color: #ffffff;
+}
+
+body.dark-mode .menu-toggle,
+body.dark-mode .menu-panel {
+    background: #22324a;
+    color: #ffffff;
+    border: 1px solid #344861;
+}
+
+body.dark-mode .menu-panel:hover,
+body.dark-mode .menu-toggle:hover {
+    background: #304967;
+}
+
+/* AREA KONTEN */
+body.dark-mode .content {
+    background: #111827;
+    color: #e5eaf2;
+}
+
+/* KARTU */
+body.dark-mode .dashboard-card,
+body.dark-mode .stat-card,
+body.dark-mode .card {
+    background: #1e2b3e;
+    color: #e5eaf2;
+    border: 1px solid #34445a;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* JUDUL DAN TEKS */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode strong,
+body.dark-mode label {
+    color: #f8fafc;
+}
+
+body.dark-mode p,
+body.dark-mode small,
+body.dark-mode span {
+    color: #c3cede;
+}
+
+/* FORM */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #26374d;
+    color: #ffffff;
+    border: 1px solid #465b74;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #a7b5c8;
+}
+
+/* TOMBOL */
+body.dark-mode button {
+    color: #ffffff;
+}
+
+/* PROFIL */
+body.dark-mode .profile-card,
+body.dark-mode .profile-detail-item {
+    background: #26374d;
+    border: 1px solid #40546c;
+}
+
+/* JADWAL DAN TUGAS */
+body.dark-mode li,
+body.dark-mode .schedule-item,
+body.dark-mode .task-item {
+    background: #26374d;
+    color: #ffffff;
+    border-color: #40546c;
+}
+
+/* KALENDER MINGGUAN */
+body.dark-mode .week-strip > div {
+    background: #26374d;
+    color: #ffffff;
+    border: 1px solid #40546c;
+}
+
+/* NOTIFIKASI */
+body.dark-mode .deadline-notification {
+    background: #26374d;
+    color: #ffffff;
+    border: 1px solid #40546c;
+}
+
+/* PROGRESS */
+body.dark-mode .task-progress-track {
+    background: #40546c;
+}
+
+/* GARIS PEMBATAS */
+body.dark-mode .dashboard-card,
+body.dark-mode .stat-card,
+body.dark-mode .profile-detail-item {
+    border-color: #344861;
+}
+/* =====================================
+   PERBAIKAN KONTRAS DARK MODE
+   ===================================== */
+
+body.dark-mode .dashboard-card h2,
+body.dark-mode .dashboard-card h3,
+body.dark-mode .stat-card h2,
+body.dark-mode .page-heading h2,
+body.dark-mode .profile-information h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .dashboard-card p,
+body.dark-mode .stat-card span,
+body.dark-mode .stat-card small,
+body.dark-mode .page-heading p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .section-label {
+    color: #7db8ff;
+}
+
+body.dark-mode .schedule-result,
+body.dark-mode .task-summary,
+body.dark-mode .profile-card,
+body.dark-mode .profile-detail-item {
+    background: #243951;
+    color: #ffffff;
+}
+
+body.dark-mode li,
+body.dark-mode .schedule-item,
+body.dark-mode .task-item {
+    background: #243951;
+    color: #ffffff;
+}
+
+body.dark-mode button {
+    color: #ffffff;
+}
+
+body.dark-mode .week-strip > div {
+    background: #243951;
+    color: #ffffff;
+}
+
+body.dark-mode .deadline-notification {
+    background: #243951;
+    color: #ffffff;
+    border-color: #405a75;
+}
+
+body.dark-mode .notification-heading h3,
+body.dark-mode .notification-heading span {
+    color: #ffffff;
+}
+
+/* =====================================
+   EDUTRACK - PENGATURAN UKURAN TULISAN
+   ===================================== */
+
+.font-setting {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+    max-width: 320px;
+}
+
+.font-setting label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.font-setting select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: #24364b;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+body.dark-mode .font-setting label {
+    color: #ffffff;
+}
+
+body.dark-mode .font-setting select {
+    background: #243951;
+    color: #ffffff;
+    border-color: #405a75;
+}
+
+/* =====================================
+   EDUTRACK - DARK MODE FINAL FIX
+   ===================================== */
+
+/* KARTU TUGAS DAN JADWAL DI DASHBOARD */
+body.dark-mode #tugasMendatang > *,
+body.dark-mode #jadwalHariIni > *,
+body.dark-mode #tugasSelesai > *,
+body.dark-mode #progressTugas > * {
+    background: #26374d !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #40546c;
+    border-radius: 12px;
+}
+
+/* TEKS DI DALAM KARTU DASHBOARD */
+body.dark-mode #tugasMendatang *,
+body.dark-mode #jadwalHariIni *,
+body.dark-mode #tugasSelesai *,
+body.dark-mode #progressTugas * {
+    color: #e2eaf4;
+}
+
+/* JUDUL KARTU */
+body.dark-mode #tugasMendatang strong,
+body.dark-mode #jadwalHariIni strong,
+body.dark-mode #tugasSelesai strong,
+body.dark-mode #progressTugas strong {
+    color: #ffffff;
+}
+
+/* MENU YANG SEDANG DIPILIH */
+body.dark-mode .menu-panel.active,
+body.dark-mode .menu-panel.active * {
+    background: #3478c9 !important;
+    color: #ffffff !important;
+}
+
+/* BATAS ANTARKARTU */
+body.dark-mode .dashboard-card {
+    background: #1e2b3e;
+    border: 1px solid #3b5069;
+    border-radius: 16px;
+}
+
+/* TEKS PENDUKUNG */
+body.dark-mode .dashboard-card p,
+body.dark-mode .dashboard-card small {
+    color: #bdcadd;
+}
+
+/* =====================================
+   EDUTRACK - PERBAIKAN DARK MODE
+   ===================================== */
+
+/* 1. PERBAIKAN MENU SIDEBAR */
+body.dark-mode .sidebar-menu,
+body.dark-mode .menu-dropdown {
+    background-color: #172338 !important;
+}
+
+body.dark-mode .menu-toggle,
+body.dark-mode .menu-panel {
+    background-color: #26374d !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #3b5069 !important;
+}
+
+body.dark-mode .menu-panel span,
+body.dark-mode .menu-panel strong,
+body.dark-mode .menu-toggle span,
+body.dark-mode .menu-toggle strong {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .menu-panel:hover,
+body.dark-mode .menu-toggle:hover {
+    background-color: #345477 !important;
+}
+
+/* MENU YANG SEDANG AKTIF */
+body.dark-mode .menu-panel.active {
+    background-color: #3478c9 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .menu-panel.active span,
+body.dark-mode .menu-panel.active strong {
+    color: #ffffff !important;
+}
+
+/* 2. PERBAIKAN KARTU TUGAS DAN JADWAL */
+body.dark-mode #tugasMendatang div,
+body.dark-mode #jadwalHariIni div,
+body.dark-mode #tugasSelesai div,
+body.dark-mode #progressTugas div {
+    background-color: #26374d !important;
+    color: #eaf0f8 !important;
+    border-color: #40546c !important;
+}
+
+body.dark-mode #tugasMendatang p,
+body.dark-mode #jadwalHariIni p,
+body.dark-mode #tugasSelesai p,
+body.dark-mode #progressTugas p {
+    color: #cbd5e1 !important;
+}
+
+/* 3. PERBAIKAN PENGINGAT DEADLINE */
+body.dark-mode .deadline-notification {
+    background-color: #202f43 !important;
+    border: 1px solid #40546c !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .notification-heading h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode #jumlahNotifikasi {
+    background-color: #3478c9 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #daftarNotifikasi > div {
+    background-color: #2a3d55 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #465d77 !important;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+body.dark-mode #daftarNotifikasi p,
+body.dark-mode #daftarNotifikasi span,
+body.dark-mode #daftarNotifikasi strong {
+    color: #e2eaf4 !important;
+}
+
+/* =====================================
+   DARK MODE - HALAMAN JADWAL, TUGAS, CATATAN
+   ===================================== */
+
+/* HALAMAN JADWAL */
+body.dark-mode #jadwal .schedule-form,
+body.dark-mode #jadwal .schedule-result {
+    background: #1e2b3e !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #3b5069;
+    border-radius: 14px;
+}
+
+/* HALAMAN MANAJEMEN TUGAS */
+body.dark-mode #tugas .schedule-form,
+body.dark-mode #tugas .schedule-result,
+body.dark-mode #tugas .task-summary,
+body.dark-mode #tugas .task-progress-summary {
+    background: #1e2b3e !important;
+    color: #f1f5f9 !important;
+    border-color: #3b5069 !important;
+}
+
+/* HALAMAN CATATAN */
+body.dark-mode #catatan textarea,
+body.dark-mode #catatan ul,
+body.dark-mode #catatan li {
+    background: #26374d !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #40546c !important;
+}
+
+/* DAFTAR JADWAL */
+body.dark-mode #daftarJadwal,
+body.dark-mode #daftarJadwal > *,
+body.dark-mode #daftarJadwal li {
+    background: #26374d !important;
+    color: #f1f5f9 !important;
+    border-color: #40546c !important;
+}
+
+/* DAFTAR TUGAS */
+body.dark-mode #daftarTugas,
+body.dark-mode #daftarTugas li {
+    background: #26374d !important;
+    color: #f1f5f9 !important;
+    border-color: #40546c !important;
+}
+
+/* DAFTAR CATATAN */
+body.dark-mode #daftarCatatan li {
+    background: #26374d !important;
+    color: #f1f5f9 !important;
+    border-color: #40546c !important;
+}
+
+/* JUDUL DAN LABEL FORM */
+body.dark-mode #jadwal label,
+body.dark-mode #tugas label,
+body.dark-mode #catatan label,
+body.dark-mode #jadwal h3,
+body.dark-mode #tugas h3 {
+    color: #f1f5f9 !important;
+}
+
+/* INPUT DAN TEXTAREA */
+body.dark-mode #jadwal input,
+body.dark-mode #jadwal select,
+body.dark-mode #tugas input,
+body.dark-mode #tugas select,
+body.dark-mode #tugas textarea,
+body.dark-mode #catatan textarea {
+    background: #26374d !important;
+    color: #ffffff !important;
+    border: 1px solid #526982 !important;
+}
+
+/* PLACEHOLDER */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #aebed0 !important;
+}
+
+/* =====================================
+   EDUTRACK - KARTU TUGAS MODE GELAP
+   ===================================== */
+
+body.dark-mode .task-card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .task-card h3,
+body.dark-mode .task-card p,
+body.dark-mode .task-card strong,
+body.dark-mode .task-card small {
+    color: #e2e8f0;
+}
+
+body.dark-mode .task-card .task-course {
+    color: #94a3b8;
+}
+
+body.dark-mode .task-card .task-description {
+    color: #cbd5e1;
+}
+
+body.dark-mode .task-card .task-details {
+    background: #263449;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+body.dark-mode .task-card .task-actions button {
+    color: #ffffff;
+}
+
+/* DAFTAR TUGAS MODE GELAP */
+body.dark-mode #daftarTugas {
+    background: #172438 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode #daftarTugas > p,
+body.dark-mode #daftarTugas > li {
+    color: #cbd5e1 !important;
+    background: transparent !important;
+}
+
+/* RINGKASAN TUGAS - MODE GELAP */
+body.dark-mode .task-summary > div {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+    border-radius: 12px;
+}
+
+body.dark-mode .task-summary span {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .task-summary strong {
+    color: #60a5fa !important;
+}
+
+/* =====================================
+   HALAMAN AUTENTIKASI MAT
+===================================== */
+
+.auth-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand h1 {
+    color: #2563eb;
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.auth-brand p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.auth-card h2 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.auth-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.auth-card input,
+.auth-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =====================================
+   KALENDER AKADEMIK MAT
+===================================== */
+
+.calendar-container {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #e1e8f0;
+    margin-top: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.calendar-header h3 {
+    color: #173653;
+    font-size: 20px;
+    text-align: center;
+}
+
+.calendar-header button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: #3478c9;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+    text-align: center;
+    color: #52677c;
+    font-weight: 600;
+}
+
+.calendar-weekdays span {
+    padding: 8px 0;
+}
+
+.calendar-day,
+.calendar-empty {
+    min-height: 75px;
+    border-radius: 9px;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 4px;
+    border: 1px solid #e1e8f0;
+    background: #f8fafc;
+    color: #173653;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-day:hover {
+    border-color: #3478c9;
+    background: #edf5ff;
+}
+
+.calendar-day.is-today {
+    border: 2px solid #3478c9;
+    font-weight: bold;
+}
+
+.calendar-day.is-selected {
+    background: #3478c9;
+    color: #ffffff;
+    border-color: #3478c9;
+}
+
+.calendar-day-number {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.calendar-markers {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.calendar-markers i,
+.calendar-legend i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.marker-schedule,
+.legend-schedule {
+    background: #3478c9;
+}
+
+.marker-task,
+.legend-task {
+    background: #e49b35;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    color: #52677c;
+    font-size: 13px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.calendar-detail {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+}
+
+.calendar-detail h3 {
+    color: #173653;
+    margin-bottom: 15px;
+}
+
+.calendar-detail p {
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 58px;
+    }
+
+    .calendar-day {
+        padding: 7px 2px;
+    }
+
+    .calendar-day-number {
+        font-size: 13px;
+    }
+
+    .calendar-legend {
+        gap: 12px;
+    }
+}
+
+/* MODE GELAP */
+body.dark-mode .calendar-container,
+body.dark-mode .calendar-detail {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .calendar-header h3,
+body.dark-mode .calendar-detail h3 {
+    color: #e2e8f0;
+}
+
+body.dark-mode .calendar-weekdays,
+body.dark-mode .calendar-legend,
+body.dark-mode .calendar-detail p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .calendar-day {
+    background: #273449;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+body.dark-mode .calendar-day:hover {
+    background: #334b68;
+}
+
+body.dark-mode .calendar-day.is-selected {
+    background: #3478c9;
+    color: #ffffff;
+}
+
+body.dark-mode .calendar-day.is-today {
+    border-color: #60a5fa;
+}
+
+/* =====================================
+   MAT - DETAIL AGENDA KALENDER
+===================================== */
+
+#daftarAgendaKalender {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#daftarAgendaKalender .dashboard-task-item {
+    padding: 17px 18px;
+    margin: 0;
+    background: #f7faff;
+    border: 1px solid #e1eaf5;
+    border-left: 4px solid #3478c9;
+    border-radius: 11px;
+}
+
+#daftarAgendaKalender .dashboard-task-item strong {
+    margin-bottom: 10px;
+    color: #244f7a;
+    font-size: 14px;
+}
+
+#daftarAgendaKalender .dashboard-task-item p {
+    margin: 6px 0;
+    color: #526b85;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#daftarAgendaKalender .dashboard-task-item:has(strong:first-child) {
+    transition: .2s ease;
+}
+
+body.dark-mode #daftarAgendaKalender .dashboard-task-item {
+    background: #26374d;
+    border-color: #40546c;
+    border-left-color: #60a5fa;
+}
+
+body.dark-mode #daftarAgendaKalender .dashboard-task-item strong {
+    color: #ffffff;
+}
+
+body.dark-mode #daftarAgendaKalender .dashboard-task-item p {
+    color: #cbd5e1;
+}
+
+/* LABEL AGENDA KALENDER */
+#daftarAgendaKalender .agenda-jadwal {
+    border-left: 4px solid #3478c9;
+}
+
+#daftarAgendaKalender .agenda-tugas {
+    border-left: 4px solid #e49b35;
+}
+
+#daftarAgendaKalender .agenda-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #3478c9;
+}
+
+#daftarAgendaKalender .agenda-tugas .agenda-label {
+    color: #c47b19;
+}
+
+body.dark-mode #daftarAgendaKalender .agenda-label {
+    color: #93c5fd;
+}
+
+body.dark-mode #daftarAgendaKalender .agenda-tugas .agenda-label {
+    color: #fbbf24;
+}
+
+/* PENCARIAN AGENDA KALENDER */
+.calendar-search {
+    margin-top: 22px;
+}
+
+.calendar-search input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #d8e2ed;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #173653;
+    font-size: 14px;
+    outline: none;
+}
+
+.calendar-search input:focus {
+    border-color: #3478c9;
+    box-shadow: 0 0 0 3px rgba(52, 120, 201, .12);
+}
+
+body.dark-mode .calendar-search input {
+    background: #273449;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+/* Memperbaiki lebar menu utama */
+#btnBukaMenu {
+    width: 100% !important;
+    max-width: 360px !important;
+}
+
+.menu-dropdown {
+    width: 100% !important;
+    max-width: 360px !important;
+}
+
+/* PERAPIAN MENU UTAMA MAT */
+.page-navigation {
+    justify-content: flex-start;
+}
+
+#btnBukaMenu {
+    width: 280px;
+    max-width: 100%;
+}
+
+.menu-dropdown {
+    width: 280px;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    #btnBukaMenu,
+    .menu-dropdown {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MAT - PERBAIKAN LAYOUT DASHBOARD
+   ===================================== */
+
+@media (min-width: 651px) {
+    .app {
+        display: grid !important;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 20px;
+        width: calc(100% - 70px);
+        max-width: 1450px;
+        height: calc(100vh - 190px);
+        min-height: 650px;
+        margin: -55px auto 30px;
+        overflow: hidden;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 25px 18px;
+        border-radius: 18px;
+        background: rgba(255,255,255,.94);
+        box-shadow: 0 8px 28px rgba(23,54,83,.10);
+    }
+
+    .content {
+        width: 100%;
+        min-width: 0;
+        padding: 30px;
+        border-radius: 18px;
+        background: rgba(255,255,255,.94);
+        box-shadow: 0 8px 28px rgba(23,54,83,.10);
+    }
+
+    .sidebar-brand {
+        padding: 8px 8px 22px;
+        margin-bottom: 22px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 26px;
+    }
+
+    .menu-toggle {
+        border-radius: 11px;
+        padding: 14px;
+    }
+}
+
+/* LATAR BELAKANG LEBIH JELAS */
+body {
+    background-image:
+        linear-gradient(
+            rgba(220,235,250,.22),
+            rgba(220,235,250,.22)
+        ),
+        url("images/Modern Student Study Dashboard.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* PANEL LEBIH RAPI */
+.sidebar,
+.content {
+    border: 1px solid rgba(255,255,255,.9);
+}
+
+/* TAMPILAN HP */
+@media (max-width: 650px) {
+    .app {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+    }
+
+    .sidebar,
+    .content {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+    }
+}
+
+
+/* =====================================
+   MAT - FINAL SIDEBAR & SCROLL FIX
+   ===================================== */
+
+@media (min-width: 651px) {
+
+    .sidebar {
+        display: flex !important;
+        flex-direction: column;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .sidebar-brand {
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu {
+        display: block;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 0;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #aebfd1 transparent;
+        padding: 0 7px 15px 0;
+    }
+
+    .menu-dropdown {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .menu-panel {
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb {
+        background: #aebfd1;
+        border-radius: 10px;
+    }
+}
+
+/* =====================================
+   MAT - PROFESSIONAL VISUAL REFINEMENT
+   ===================================== */
+
+/* FOTO LATAR BELAKANG */
+body {
+    background-image:
+        linear-gradient(
+            rgba(225, 239, 252, 0.24),
+            rgba(225, 239, 252, 0.24)
+        ),
+        url("images/Modern Student Study Dashboard.png");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* PANEL KIRI */
+.sidebar {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.8) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(23,54,83,.12) !important;
+}
+
+/* PANEL KANAN */
+.content {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.85) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(23,54,83,.12) !important;
+}
+
+/* IDENTITAS MAT */
+.sidebar-brand {
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(190,205,220,.7);
+}
+
+.sidebar-brand h2 {
+    font-size: 27px;
+    letter-spacing: -.5px;
+}
+
+.sidebar-brand p {
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+/* TOMBOL MENU */
+.menu-toggle {
+    border-radius: 11px !important;
+    box-shadow: 0 4px 12px rgba(23,54,83,.13);
+}
+
+/* DAFTAR MENU */
+.menu-dropdown {
+    background: rgba(245,248,252,.88) !important;
+    border: 1px solid rgba(220,230,240,.8) !important;
+    border-radius: 12px !important;
+}
+
+/* ISI MENU */
+.menu-panel {
+    min-height: 45px;
+    border-radius: 9px !important;
+    transition: .2s ease;
+}
+
+.menu-panel strong {
+    font-size: 13px !important;
+    font-weight: 600;
+}
+
+/* KONTEN HALAMAN */
+.content > section.card {
+    background: rgba(255,255,255,.94) !important;
+    border: 1px solid #e5edf5 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 18px rgba(23,54,83,.055) !important;
+    padding: 28px;
+}
+
+/* JUDUL */
+.content > section.card h2 {
+    color: #173653;
+    letter-spacing: -.4px;
+    font-weight: 700;
+}
+
+/* INPUT */
+.content input,
+.content select,
+.content textarea {
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .sidebar,
+    .content {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .content > section.card {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   MAT - SCROLL MENU UTAMA
+   Seluruh panel kiri dapat digulir
+   ========================================== */
+
+@media (min-width: 651px) {
+
+    .sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+
+        height: 100% !important;
+        min-height: 0 !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+
+        scrollbar-width: thin;
+        scrollbar-color: #9aafc4 transparent;
+
+        overscroll-behavior-y: contain;
+    }
+
+    /* Semua bagian sidebar mengikuti tinggi konten */
+    .sidebar > * {
+        flex-shrink: 0 !important;
+    }
+
+    /* Area menu tidak membuat guliran sendiri */
+    .sidebar-menu {
+        display: block !important;
+
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+
+        overflow: visible !important;
+    }
+
+    /* Daftar menu ditampilkan utuh */
+    .menu-dropdown {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    /* Scrollbar Chrome dan Edge */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #9aafc4;
+        border-radius: 10px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+/* ==================================================
+   MAT REDESIGN - ACADEMIC DASHBOARD
+   Lavender Glassmorphism
+   ================================================== */
+
+:root {
+    --mat-purple: #493080;
+    --mat-purple-dark: #35205f;
+    --mat-lavender: #aaa9df;
+    --mat-lavender-light: #eeedff;
+    --mat-text: #202c55;
+    --mat-muted: #747d9d;
+    --mat-border: #e7e6f4;
+}
+
+/* LATAR BELAKANG */
+body {
+    background:
+        linear-gradient(
+            rgba(151, 153, 220, .30),
+            rgba(151, 153, 220, .30)
+        ),
+        url("images/Modern Student Study Dashboard.png")
+        center center / cover fixed no-repeat !important;
+    color: var(--mat-text);
+}
+
+/* HEADER MAT */
+.hero-heading {
+    min-height: 105px !important;
+    height: 105px;
+    padding: 20px 30px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left !important;
+    background: rgba(255,255,255,.30);
+    border-bottom: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-heading > p,
+.hero-heading .heading-decoration,
+.hero-heading small {
+    display: none !important;
+}
+
+.hero-heading h1 {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 29px !important;
+    font-weight: 800 !important;
+    color: #28265f !important;
+    text-shadow: none !important;
+    letter-spacing: -1px;
+}
+
+.hero-heading h1::after {
+    content: " | Manajemen Akademik Terpadu";
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #555b83;
+}
+
+/* KERANGKA APLIKASI */
+.app {
+    display: grid !important;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 0;
+    width: calc(100% - 48px) !important;
+    max-width: 1600px !important;
+    height: calc(100vh - 135px);
+    min-height: 620px !important;
+    margin: 0 auto 25px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,.7) !important;
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.20) !important;
+    box-shadow: 0 15px 45px rgba(48,40,105,.15) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+/* SIDEBAR KIRI */
+.sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 90px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 20px 12px !important;
+    overflow: hidden !important;
+    background: rgba(164,163,222,.78) !important;
+    border-right: 1px solid rgba(91,79,160,.22) !important;
+}
+
+/* LOGO MAT */
+.sidebar-brand {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75px;
+    padding: 0 0 20px !important;
+    margin: 0 0 20px !important;
+    border-bottom: 1px solid rgba(255,255,255,.35) !important;
+}
+
+.sidebar-brand h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--mat-purple) !important;
+    font-size: 19px !important;
+    font-weight: 800;
+}
+
+.sidebar-brand p {
+    display: none !important;
+}
+
+/* SEMBUNYIKAN DROPDOWN LAMA */
+.sidebar-menu {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    gap: 12px;
+    overflow: hidden;
+}
+
+#btnBukaMenu {
+    display: none !important;
+}
+
+/* NAVIGASI SELALU TERBUKA */
+#menuDropdown {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    width: 100%;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    scrollbar-width: thin;
+}
+
+/* TOMBOL IKON NAVIGASI */
+.menu-panel {
+    position: relative;
+    display: flex !important;
+    flex: 0 0 56px;
+    align-items: center;
+    justify-content: center;
+    width: 56px !important;
+    min-height: 56px !important;
+    height: 56px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.27) !important;
+    color: var(--mat-purple) !important;
+    transition: .2s ease;
+}
+
+/* IKON */
+.menu-panel span:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 17px;
+    background: transparent !important;
+    color: inherit !important;
+    font-size: 23px !important;
+}
+
+/* LABEL DISIMPAN, IKON MENJADI NAVIGASI UTAMA */
+.menu-panel strong {
+    display: none !important;
+}
+
+/* MENU AKTIF */
+.menu-panel.active {
+    background: var(--mat-purple) !important;
+    color: white !important;
+    box-shadow: 0 6px 16px rgba(57,37,105,.22);
+}
+
+.menu-panel.active::before {
+    display: none !important;
+}
+
+.menu-panel:hover:not(.active) {
+    background: rgba(255,255,255,.75) !important;
+    color: var(--mat-purple-dark) !important;
+    transform: translateY(-2px);
+}
+
+/* TOMBOL KELUAR */
+#tombolLogout {
+    flex: 0 0 56px;
+    margin-top: auto !important;
+    background: rgba(255,255,255,.38) !important;
+}
+
+/* AREA KONTEN KANAN */
+.content {
+    width: 100% !important;
+    height: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    padding: 25px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: rgba(255,255,255,.82) !important;
+    scrollbar-width: thin;
+    scrollbar-color: #aaa5d8 transparent;
+}
+
+/* KARTU HALAMAN */
+.content > section {
+    width: 100%;
+    min-width: 0;
+    animation: pageAppear .3s ease both;
+}
+
+.content > section.card,
+.content .dashboard-card {
+    border: 1px solid rgba(224,224,244,.9) !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: 0 5px 18px rgba(53,43,105,.055) !important;
+}
+
+/* JUDUL HALAMAN */
+.page-heading {
+    border-bottom: 1px solid var(--mat-border) !important;
+}
+
+.page-heading h2,
+.dashboard-content h2 {
+    color: var(--mat-text) !important;
+}
+
+/* TOMBOL UMUM */
+.content button {
+    border-radius: 10px;
+}
+
+/* INPUT */
+.content input,
+.content select,
+.content textarea {
+    border: 1px solid #deddf0;
+    border-radius: 10px;
+    background: rgba(255,255,255,.95);
+}
+
+/* SCROLLBAR */
+.content::-webkit-scrollbar,
+#menuDropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.content::-webkit-scrollbar-thumb,
+#menuDropdown::-webkit-scrollbar-thumb {
+    background: #aaa5d8;
+    border-radius: 10px;
+}
+
+/* MODE GELAP TETAP TERBACA */
+body.dark-mode .content {
+    background: rgba(24,31,55,.94) !important;
+}
+
+body.dark-mode .sidebar {
+    background: rgba(44,43,83,.94) !important;
+}
+
+body.dark-mode .content > section.card,
+body.dark-mode .content .dashboard-card {
+    background: #202a43 !important;
+    border-color: #3b4663 !important;
+}
+
+/* TAMPILAN TABLET DAN HP */
+@media (max-width: 800px) {
+    .app {
+        grid-template-columns: 68px minmax(0,1fr);
+        width: calc(100% - 20px) !important;
+        height: calc(100vh - 115px);
+        min-height: 550px !important;
+    }
+
+    .sidebar {
+        width: 68px !important;
+        padding: 14px 6px !important;
+    }
+
+    .menu-panel {
+        width: 48px !important;
+        min-height: 48px !important;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .menu-panel span:first-child {
+        font-size: 20px !important;
+    }
+
+    .content {
+        padding: 16px !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-heading {
+        height: 75px;
+        min-height: 75px !important;
+        padding: 12px 18px !important;
+    }
+
+    .hero-heading h1 {
+        font-size: 23px !important;
+    }
+
+    .hero-heading h1::after {
+        display: block;
+        margin-top: 3px;
+        font-size: 10px;
+    }
+
+    .app {
+        grid-template-columns: 58px minmax(0,1fr);
+        width: calc(100% - 12px) !important;
+        height: calc(100vh - 85px);
+        min-height: 500px !important;
+        border-radius: 14px !important;
+    }
+
+    .sidebar {
+        width: 58px !important;
+        padding: 10px 4px !important;
+    }
+
+    .sidebar-brand h2 {
+        width: 42px;
+        height: 42px;
+        font-size: 15px !important;
+    }
+
+    .menu-panel {
+        width: 44px !important;
+        min-height: 44px !important;
+        height: 44px;
+        flex-basis: 44px;
+        border-radius: 13px !important;
+    }
+
+    .content {
+        padding: 12px !important;
+    }
+}
+
+/* ==========================================
+   MAT SIDEBAR - PERBAIKAN FINAL
+========================================== */
+
+.app {
+    display: grid !important;
+    grid-template-columns: 90px minmax(0, 1fr);
+    height: calc(100vh - 130px);
+    min-height: 580px;
+    overflow: hidden !important;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 90px !important;
+    height: 100%;
+    min-height: 0;
+    padding: 18px 12px !important;
+    display: flex !important;
+    flex-direction: column;
+    background: rgba(164, 163, 222, .85) !important;
+    border-right: 1px solid rgba(255,255,255,.5);
+    overflow: hidden !important;
+}
+
+/* LOGO */
+.sidebar-brand {
+    flex: 0 0 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 0 18px !important;
+    border-bottom: 1px solid rgba(255,255,255,.4);
+}
+
+.sidebar-brand h2 {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border-radius: 50%;
+    background: white;
+    color: #493080 !important;
+    font-size: 28px !important;
+}
+
+.sidebar-brand p {
+    display: none !important;
+}
+
+/* AREA MENU */
+.sidebar-menu {
+    flex: 1;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden !important;
+}
+
+/* NAVIGASI DAPAT DIGULIR */
+#menuDropdown {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    gap: 12px;
+    padding: 5px 0 12px !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(73,48,128,.45) transparent;
+}
+
+/* SEMBUNYIKAN TOMBOL DROPDOWN LAMA */
+#btnBukaMenu {
+    display: none !important;
+}
+
+/* TOMBOL NAVIGASI */
+#menuDropdown .menu-panel {
+    flex: 0 0 56px;
+    width: 56px !important;
+    height: 56px;
+    min-height: 56px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.30) !important;
+    color: #493080 !important;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+/* IKON */
+#menuDropdown .menu-panel span:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 25px !important;
+}
+
+/* TEKS TIDAK DITAMPILKAN DI SIDEBAR */
+#menuDropdown .menu-panel strong,
+.logout-button strong {
+    display: none !important;
+}
+
+/* MENU AKTIF */
+#menuDropdown .menu-panel.active {
+    background: #493080 !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(73,48,128,.25);
+}
+
+/* HOVER */
+#menuDropdown .menu-panel:hover {
+    background: rgba(255,255,255,.8) !important;
+    transform: translateY(-2px);
+}
+
+/* KELUAR */
+.logout-button {
+    flex: 0 0 56px;
+    width: 56px !important;
+    height: 56px;
+    min-height: 56px;
+    margin-top: auto !important;
+    border: 0 !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.4) !important;
+    color: #493080 !important;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* PANEL KONTEN KANAN */
+.content {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 24px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: rgba(255,255,255,.86) !important;
+    scrollbar-width: thin;
+    scrollbar-color: #aaa5d8 transparent;
+}
+
+/* SCROLLBAR */
+#menuDropdown::-webkit-scrollbar,
+.content::-webkit-scrollbar {
+    width: 5px;
+}
+
+#menuDropdown::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb {
+    background: #aaa5d8;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .app {
+        grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        width: 68px !important;
+        padding: 12px 6px !important;
+    }
+
+    #menuDropdown .menu-panel,
+    .logout-button {
+        width: 48px !important;
+        height: 48px;
+        min-height: 48px !important;
+        flex-basis: 48px;
+    }
+
+    .content {
+        padding: 15px !important;
+    }
+}
+
+/* =========================================
+   MAT - MODERN ACADEMIC DASHBOARD
+   FINAL VISUAL OVERRIDE
+========================================= */
+
+:root {
+    --mat-purple: #493080;
+    --mat-purple-light: #aaa5df;
+    --mat-text: #202d55;
+    --mat-glass: rgba(255, 255, 255, .83);
+}
+
+/* BACKGROUND */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(175, 180, 235, .24),
+            rgba(203, 215, 250, .30)
+        ),
+        url("images/Modern Student Study Dashboard.png")
+        center center / cover fixed !important;
+    color: var(--mat-text);
+}
+
+/* HEADER ATAS */
+.hero-heading {
+    height: 86px !important;
+    min-height: 86px !important;
+    padding: 12px 30px 12px 125px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    text-align: left !important;
+    background: rgba(188, 190, 235, .48) !important;
+    backdrop-filter: blur(12px);
+    color: var(--mat-text) !important;
+}
+
+.hero-heading > p,
+.hero-heading .heading-decoration,
+.hero-heading small {
+    display: none !important;
+}
+
+.hero-heading h1 {
+    margin: 0 !important;
+    color: var(--mat-text) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+.hero-heading h1::after {
+    content: " | Manajemen Akademik Terpadu";
+    font-size: 13px;
+    font-weight: 500;
+    color: #59658c;
+}
+
+/* KERANGKA APLIKASI */
+.app {
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(100vh - 86px) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 18px 18px 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* SIDEBAR */
+.sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 112px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 20px 13px !important;
+    overflow: hidden !important;
+    background: rgba(159, 157, 218, .82) !important;
+    border-right: 1px solid rgba(255,255,255,.4) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(14px);
+}
+
+/* LOGO SIDEBAR */
+.sidebar-brand {
+    display: flex !important;
+    flex: 0 0 85px !important;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0 0 20px !important;
+    border-bottom: 1px solid rgba(255,255,255,.4) !important;
+}
+
+.sidebar-brand h2 {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--mat-purple) !important;
+    font-size: 28px !important;
+}
+
+.sidebar-brand p {
+    display: none !important;
+}
+
+/* AREA NAVIGASI */
+.sidebar-menu {
+    display: flex !important;
+    flex: 1 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+/* DAFTAR MENU BISA DIGULIR */
+#menuDropdown {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    padding: 8px 0 14px !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(73,48,128,.55) transparent;
+}
+
+#btnBukaMenu {
+    display: none !important;
+}
+
+/* IKON MENU */
+#menuDropdown .menu-panel {
+    display: flex !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.30) !important;
+    color: var(--mat-purple) !important;
+    transition: .2s ease;
+}
+
+#menuDropdown .menu-panel span:first-child {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px !important;
+}
+
+#menuDropdown .menu-panel strong {
+    display: none !important;
+}
+
+#menuDropdown .menu-panel:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,.8) !important;
+}
+
+#menuDropdown .menu-panel.active {
+    background: var(--mat-purple) !important;
+    color: white !important;
+    box-shadow: 0 6px 15px rgba(73,48,128,.22);
+}
+
+/* TOMBOL KELUAR */
+.logout-button {
+    display: flex !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important;
+    margin: auto 0 0 !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.35) !important;
+    color: var(--mat-purple) !important;
+}
+
+.logout-button span {
+    font-size: 24px !important;
+}
+
+.logout-button strong {
+    display: none !important;
+}
+
+/* PANEL KONTEN */
+.content {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 28px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: var(--mat-glass) !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+    border-radius: 0 24px 24px 0 !important;
+    box-shadow: 0 8px 30px rgba(49,54,110,.10) !important;
+    backdrop-filter: blur(15px);
+}
+
+/* JUDUL HALAMAN */
+.page-heading {
+    padding-bottom: 22px !important;
+    margin-bottom: 24px !important;
+    border-color: rgba(100,105,155,.15) !important;
+}
+
+.page-heading h2 {
+    color: var(--mat-text) !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+}
+
+.page-heading p {
+    color: #566284 !important;
+}
+
+/* KARTU DASHBOARD */
+.dashboard-card,
+.stat-card,
+.content > section.card {
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 19px !important;
+    box-shadow: 0 5px 22px rgba(52,57,112,.07) !important;
+}
+
+.dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+.stat-card {
+    min-height: 145px !important;
+    border-top: 0 !important;
+    padding: 22px !important;
+}
+
+.stat-card h2 {
+    color: var(--mat-purple) !important;
+    font-size: 34px !important;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 17px !important;
+}
+
+/* PENGINGAT DEADLINE */
+.deadline-notification {
+    background: rgba(248,249,255,.88) !important;
+    border-radius: 16px !important;
+    border-color: rgba(255,255,255,.9) !important;
+}
+
+/* HALAMAN LAIN */
+.schedule-form,
+.schedule-result {
+    border-radius: 16px !important;
+}
+
+.profile-card,
+.profile-detail-item {
+    border-radius: 16px !important;
+}
+
+/* SCROLLBAR */
+#menuDropdown::-webkit-scrollbar,
+.content::-webkit-scrollbar {
+    width: 5px;
+}
+
+#menuDropdown::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb {
+    background: rgba(73,48,128,.4);
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .hero-heading {
+        padding-left: 20px !important;
+    }
+
+    .app {
+        grid-template-columns: 76px minmax(0,1fr) !important;
+        padding-right: 8px !important;
+    }
+
+    .sidebar {
+        width: 76px !important;
+        padding: 15px 7px !important;
+    }
+
+    #menuDropdown .menu-panel,
+    .logout-button {
+        width: 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        flex-basis: 48px !important;
+    }
+
+    .content {
+        padding: 17px !important;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html,
+    body {
+        height: auto !important;
+        overflow: auto !important;
+    }
+
+    .hero-heading {
+        height: 70px !important;
+        min-height: 70px !important;
+    }
+
+    .app {
+        height: auto !important;
+        min-height: 0 !important;
+        grid-template-columns: 1fr !important;
+        padding: 0 10px 15px !important;
+        overflow: visible !important;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        padding: 10px !important;
+        border-radius: 15px !important;
+    }
+
+    .sidebar-brand {
+        display: none !important;
+    }
+
+    .sidebar-menu {
+        overflow: visible !important;
+    }
+
+    #menuDropdown {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: visible !important;
+    }
+
+    .content {
+        height: auto !important;
+        overflow: visible !important;
+        border-radius: 18px !important;
+    }
+
+    .dashboard-grid,
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =====================================
+   MAT - FINAL SIDEBAR & BACKGROUND
+===================================== */
+
+.sidebar {
+    width: 112px !important;
+    padding: 20px 13px !important;
+    backdrop-filter: blur(14px) !important;
+}
+
+.sidebar-menu {
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+#menuDropdown {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 0 14px !important;
+    gap: 12px !important;
+}
+
+#menuDropdown .menu-panel {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+}
+
+#tombolLogout {
+    display: flex !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: auto 0 0 !important;
+    padding: 0 !important;
+}
+
+#tombolLogout strong {
+    display: none !important;
+}
+
+.content {
+    background: rgba(255,255,255,.70) !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+@media (min-width: 1200px) {
+    .app {
+        grid-template-columns: 112px minmax(0,1fr) !important;
+    }
+}
+.app,
+.sidebar {
+    box-sizing: border-box !important;
+}
+/* =====================================
+   MAT - PERBAIKAN LAYOUT DASHBOARD
+===================================== */
+
+.dashboard-main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    align-items: start !important;
+}
+
+.dashboard-primary-column,
+.dashboard-secondary-column {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.dashboard-main-grid .dashboard-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .dashboard-main-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =====================================
+   MAT - STATISTIK DASHBOARD
+===================================== */
+
+.dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    margin-bottom: 22px !important;
+}
+
+.dashboard-stats .stat-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 135px !important;
+    padding: 20px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =====================================
+   MAT - ISI KARTU DASHBOARD
+===================================== */
+
+.dashboard-card {
+    min-width: 0 !important;
+    padding: 21px !important;
+    box-sizing: border-box !important;
+}
+
+.dashboard-card h3 {
+    margin: 0 0 16px !important;
+    color: var(--mat-text) !important;
+    font-size: 17px !important;
+    font-weight: 750 !important;
+}
+
+.dashboard-card p {
+    color: #68718e;
+    line-height: 1.6;
+}
+
+.dashboard-primary-column .dashboard-card,
+.dashboard-secondary-column .dashboard-card {
+    overflow: hidden;
+}
+
+#tugasMendatang,
+#aktivitasTerakhir,
+#jadwalHariIni {
+    width: 100%;
+    min-width: 0;
+}
+
+#tugasMendatang > *,
+#aktivitasTerakhir > *,
+#jadwalHariIni > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .dashboard-card {
+        padding: 16px !important;
+    }
+}
+/* =====================================
+   MAT - KALENDER AKADEMIK
+===================================== */
+
+#kalender.calendar-page {
+    width: 100% !important;
+    padding: 24px !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.88) !important;
+    box-sizing: border-box !important;
+}
+
+.calendar-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(100,105,155,.15);
+}
+
+.calendar-workspace {
+    display: grid;
+    grid-template-columns: minmax(280px, .85fr) minmax(0, 1.5fr);
+    gap: 20px;
+    align-items: start;
+    width: 100%;
+}
+
+.calendar-left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.mini-calendar-card,
+.calendar-agenda-card,
+.weekly-calendar-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(224,224,244,.9);
+    border-radius: 18px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 5px 18px rgba(53,43,105,.055);
+    box-sizing: border-box;
+}
+
+@media (max-width: 950px) {
+    .calendar-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   MAT - KALENDER BULANAN
+===================================== */
+
+.mini-calendar-card h3 {
+    color: var(--mat-purple) !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    margin: 0 0 18px !important;
+}
+
+.calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+
+.calendar-weekdays {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+    text-align: center;
+}
+
+.calendar-day {
+    min-width: 0 !important;
+    min-height: 42px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px !important;
+    background: #f3f1fc !important;
+    color: #39345c !important;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.calendar-day:hover {
+    background: #e5defa !important;
+    transform: translateY(-2px);
+}
+
+.calendar-day.today {
+    background: var(--mat-purple) !important;
+    color: white !important;
+}
+
+.calendar-day.selected {
+    outline: 2px solid #9b88d2;
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+    .calendar-day {
+        min-height: 34px !important;
+        font-size: 12px;
+    }
+
+    .calendar-grid,
+    .calendar-weekdays {
+        gap: 3px !important;
+    }
+}
+/* =====================================
+   MAT - KALENDER MINGGUAN
+===================================== */
+
+.weekly-calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.weekly-calendar-card {
+    overflow: hidden;
+}
+
+.weekly-calendar-card h3 {
+    color: var(--mat-purple);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(110px, 1fr));
+    gap: 10px;
+    min-width: 770px;
+}
+
+.weekly-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.weekly-grid > * {
+    min-width: 0;
+    border-radius: 13px;
+    box-sizing: border-box;
+}
+
+#weeklyRangeLabel {
+    color: var(--mat-text);
+    font-weight: 700;
+}
+
+#weeklyPrev,
+#weeklyNext,
+#weeklyViewWeekly,
+#weeklyViewMonthly {
+    border: 1px solid #ded9f2;
+    border-radius: 10px;
+    padding: 9px 13px;
+    background: #f3f0fc;
+    color: var(--mat-purple);
+    cursor: pointer;
+}
+
+#weeklyPrev:hover,
+#weeklyNext:hover,
+#weeklyViewWeekly:hover,
+#weeklyViewMonthly:hover {
+    background: #e7e0fa;
+}
+/* =====================================
+   MAT - AGENDA KALENDER
+===================================== */
+
+.calendar-agenda-card h4 {
+    color: var(--mat-purple) !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    margin: 18px 0 14px !important;
+}
+
+#cariAgendaKalender {
+    width: 100% !important;
+    min-height: 42px;
+    padding: 10px 14px !important;
+    border: 1px solid #ded9f0 !important;
+    border-radius: 11px !important;
+    background: #f9f8ff !important;
+    box-sizing: border-box !important;
+}
+
+#daftarAgendaKalender {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+#daftarAgendaKalender > * {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #e9e5f5;
+    border-radius: 12px;
+    background: #f8f7fd;
+    box-sizing: border-box;
+}
+
+#daftarAgendaKalender .agenda-jadwal {
+    border-left: 4px solid #7660bd;
+}
+
+#daftarAgendaKalender .agenda-tugas {
+    border-left: 4px solid #e3a34e;
+}
+
+#daftarAgendaKalender .agenda-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+/* =====================================
+   MAT - KALENDER RESPONSIVE & DARK MODE
+===================================== */
+
+/* MODE GELAP */
+body.dark-mode #kalender.calendar-page {
+    background: rgba(24,31,55,.94) !important;
+}
+
+body.dark-mode .mini-calendar-card,
+body.dark-mode .calendar-agenda-card,
+body.dark-mode .weekly-calendar-card {
+    background: #202a43 !important;
+    border-color: #3b4663 !important;
+}
+
+body.dark-mode .mini-calendar-card h3,
+body.dark-mode .calendar-agenda-card h4,
+body.dark-mode .weekly-calendar-card h3,
+body.dark-mode #weeklyRangeLabel {
+    color: #d9d2ff !important;
+}
+
+body.dark-mode .calendar-day {
+    background: #303b59 !important;
+    color: #e9e8f5 !important;
+}
+
+body.dark-mode .calendar-day.today {
+    background: #7660bd !important;
+    color: white !important;
+}
+
+body.dark-mode #daftarAgendaKalender > * {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #f0efff !important;
+}
+
+body.dark-mode #cariAgendaKalender {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: white !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    #kalender.calendar-page {
+        padding: 14px !important;
+    }
+
+    .calendar-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mini-calendar-card,
+    .calendar-agenda-card,
+    .weekly-calendar-card {
+        padding: 14px;
+    }
+
+    .weekly-calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .weekly-grid {
+        grid-template-columns: repeat(7, minmax(95px, 1fr));
+    }
+}
+/* =====================================
+   MAT - DASHBOARD HEADER
+===================================== */
+
+.dashboard-welcome {
+    margin-bottom: 22px !important;
+    padding: 24px !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+    border-radius: 19px !important;
+    background: linear-gradient(
+        120deg,
+        rgba(232,228,255,.95),
+        rgba(255,255,255,.90)
+    ) !important;
+    box-shadow: 0 6px 20px rgba(73,48,128,.07) !important;
+}
+
+.dashboard-welcome h2 {
+    margin: 0 0 8px !important;
+    color: var(--mat-purple) !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+}
+
+.dashboard-welcome p {
+    margin: 0 !important;
+    color: #626887 !important;
+    line-height: 1.6;
+}
+
+.dashboard-section-title {
+    margin: 0 0 17px !important;
+    color: var(--mat-text) !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+}
+
+body.dark-mode .dashboard-welcome {
+    background: linear-gradient(
+        120deg,
+        #303253,
+        #202a43
+    ) !important;
+    border-color: #41466b !important;
+}
+
+body.dark-mode .dashboard-welcome h2,
+body.dark-mode .dashboard-section-title {
+    color: #ded8ff !important;
+}
+
+body.dark-mode .dashboard-welcome p {
+    color: #c1c6dc !important;
+}
+/* =====================================
+   MAT - DASHBOARD TASK & ACTIVITY
+===================================== */
+
+#tugasMendatang,
+#aktivitasTerakhir,
+#jadwalHariIni {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#tugasMendatang > *,
+#aktivitasTerakhir > *,
+#jadwalHariIni > * {
+    padding: 13px 15px;
+    border: 1px solid #e9e5f5;
+    border-radius: 12px;
+    background: #faf9ff;
+    box-sizing: border-box;
+}
+
+#tugasMendatang > *:hover,
+#aktivitasTerakhir > *:hover,
+#jadwalHariIni > *:hover {
+    border-color: #c9bee9;
+    background: #f3f0fc;
+}
+
+body.dark-mode #tugasMendatang > *,
+body.dark-mode #aktivitasTerakhir > *,
+body.dark-mode #jadwalHariIni > * {
+    background: #293550;
+    border-color: #414d6b;
+    color: #f0efff;
+}
+/* =====================================
+   MAT - DASHBOARD PROGRESS
+===================================== */
+
+#progressTugas {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: #f7f5ff;
+    box-sizing: border-box;
+}
+
+#progressTugas .progress-track,
+.progress-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e7e3f3;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #493080, #a69be2);
+    transition: width .3s ease;
+}
+
+body.dark-mode #progressTugas {
+    background: #293550;
+    color: #f0efff;
+}
+
+body.dark-mode .progress-track {
+    background: #414d6b;
+}
+/* =====================================
+   MAT - DASHBOARD DEADLINE & DATE
+===================================== */
+
+.deadline-notification {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 17px 20px !important;
+    margin-bottom: 22px !important;
+    border: 1px solid #e7d9fa !important;
+    border-left: 5px solid #8b6bc1 !important;
+    border-radius: 15px !important;
+    background: rgba(247,243,255,.95) !important;
+    box-sizing: border-box;
+}
+
+.deadline-notification h3 {
+    margin: 0 0 5px !important;
+    color: var(--mat-purple) !important;
+    font-size: 16px !important;
+}
+
+#tanggalHariIni {
+    color: #69718e !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.dark-mode .deadline-notification {
+    background: #303253 !important;
+    border-color: #514775 !important;
+    color: #f0efff !important;
+}
+
+body.dark-mode .deadline-notification h3,
+body.dark-mode #tanggalHariIni {
+    color: #ded8ff !important;
+}
+/* =====================================
+   MAT - REFINEMENT KALENDER AKADEMIK
+===================================== */
+
+#kalender.calendar-page {
+    padding: 28px !important;
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.8) !important;
+    border-radius: 22px !important;
+}
+
+#kalender .calendar-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.65fr) !important;
+    gap: 20px !important;
+    align-items: start !important;
+}
+
+#kalender .calendar-left-column {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+#kalender .mini-calendar-card,
+#kalender .calendar-agenda-card,
+#kalender .weekly-calendar-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 22px !important;
+    border: 1px solid #e8e4f4 !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 5px 18px rgba(73,48,128,.06) !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 1050px) {
+    #kalender .calendar-workspace {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =====================================
+   MAT - PERBAIKAN GRID KALENDER MINGGUAN
+===================================== */
+
+.weekly-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+
+.weekly-grid {
+    display: grid !important;
+    grid-template-columns: 58px repeat(7, minmax(90px, 1fr)) !important;
+    grid-template-rows: 58px repeat(12, 76px) !important;
+    gap: 1px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    position: relative;
+    background: #e8e4f3;
+    border: 1px solid #e8e4f3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.weekly-time-label {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 10px 3px !important;
+    background: #f5f3fb !important;
+    color: #625b80 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    box-sizing: border-box !important;
+}
+
+.weekly-day-header {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px;
+    background: #eeeafd !important;
+    color: #493080 !important;
+    text-align: center;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.weekly-empty-cell {
+    background: rgba(255,255,255,.96) !important;
+    border: 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.weekly-event {
+    z-index: 2;
+    min-width: 0 !important;
+    margin: 3px !important;
+    padding: 7px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+}
+
+.schedule-event {
+    background: #e9e3ff !important;
+    border-left: 3px solid #7054b5 !important;
+    color: #382568 !important;
+}
+
+.weekly-event strong {
+    font-size: 11px !important;
+    overflow-wrap: anywhere;
+}
+
+.weekly-event span {
+    overflow-wrap: anywhere;
+}
+
+body.dark-mode .weekly-grid {
+    background: #414d6b;
+    border-color: #414d6b;
+}
+
+body.dark-mode .weekly-time-label {
+    background: #293550 !important;
+    color: #d9d2ff !important;
+}
+
+body.dark-mode .weekly-day-header {
+    background: #343d5c !important;
+    color: #ded8ff !important;
+}
+
+body.dark-mode .weekly-empty-cell {
+    background: #202a43 !important;
+}
+
+body.dark-mode .schedule-event {
+    background: #403765 !important;
+    color: #f0eaff !important;
+}
+/* =====================================
+   MAT - KARTU JADWAL PERKULIAHAN
+===================================== */
+
+.weekly-event.schedule-event {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 10px 8px !important;
+    margin: 3px !important;
+    min-width: 0 !important;
+    border: 1px solid #d8cdf5 !important;
+    border-left: 4px solid #7054b5 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(
+        145deg,
+        #f0ebff,
+        #e5ddfa
+    ) !important;
+    color: #392769 !important;
+    box-shadow: 0 3px 8px rgba(73,48,128,.08);
+    overflow: hidden !important;
+}
+
+.weekly-event.schedule-event strong {
+    display: block !important;
+    width: 100%;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+.weekly-event.schedule-event span {
+    display: block !important;
+    width: 100%;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+/* =====================================
+   MAT - PERAPIAN KARTU DEADLINE MINGGUAN
+===================================== */
+
+.weekly-event.task-event {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+
+    grid-row: 26 !important;
+    min-width: 0 !important;
+    min-height: 45px !important;
+    height: auto !important;
+
+    margin: 3px !important;
+    padding: 9px 7px !important;
+
+    background: #fff0d9 !important;
+    border: 1px solid #f1d5a7 !important;
+    border-left: 4px solid #dc9b38 !important;
+    border-radius: 9px !important;
+
+    color: #78501a !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+.weekly-event.task-event strong {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+}
+
+.weekly-event.task-event span {
+    display: block !important;
+    width: 100% !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    padding-top: 4px !important;
+    border-top: 1px solid rgba(120, 80, 26, .15);
+}
+
+body.dark-mode .weekly-event.task-event {
+    background: #57452c !important;
+    border-color: #8d6b37 !important;
+    border-left-color: #dc9b38 !important;
+    color: #fff0d2 !important;
+}
+body.dark-mode .weekly-event.task-event span {
+    border-top-color: rgba(255, 240, 210, .2) !important;
+}
+body.dark-mode #monthlyAgendaGrid .monthly-day {
+    background: #303b59 !important;
+    border-color: #414d6b !important;
+    color: #e9e8f5 !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-day.selected {
+    background: #7054b5 !important;
+    border-color: #927bd0 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-empty-day {
+    background: transparent !important;
+}
+
+/* =====================================
+   MAT - TINGGI BARIS DEADLINE DINAMIS
+===================================== */
+
+.weekly-grid {
+    grid-template-columns: 65px repeat(7, minmax(90px, 1fr)) !important;
+    grid-template-rows: 58px repeat(24, 34px) auto !important;
+    grid-auto-rows: auto !important;
+    align-items: stretch !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+.weekly-event.task-event {
+    grid-row: 26 !important;
+    min-height: 55px !important;
+    height: auto !important;
+    max-height: none !important;
+    align-self: stretch !important;
+    overflow: visible !important;
+    padding: 10px !important;
+    gap: 7px !important;
+}
+
+.weekly-event.task-event span {
+    flex-shrink: 0 !important;
+}
+/* =====================================
+   MAT - FIX TAMPILAN TANGGAL BULANAN
+===================================== */
+
+.calendar-weekdays {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 16px 0 10px !important;
+}
+
+#isiKalender {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    grid-auto-rows: 48px !important;
+    gap: 8px !important;
+}
+
+#isiKalender .calendar-day {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border: 1px solid #eee9f5 !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+#isiKalender .calendar-day-number {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+#isiKalender .calendar-day.is-today {
+    background: #f0eaff !important;
+    border: 1px solid #7054b5 !important;
+    color: #7054b5 !important;
+}
+
+#isiKalender .calendar-day.is-selected {
+    background: #7054b5 !important;
+    border-color: #7054b5 !important;
+    color: #ffffff !important;
+}
+#monthlyAgendaGrid .monthly-day {
+    min-width: 0 !important;
+    min-height: 72px !important;
+    padding: 9px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    border: 1px solid #eee9f5 !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: #493080 !important;
+    box-sizing: border-box !important;
+    cursor: pointer;
+}
+
+#monthlyAgendaGrid .monthly-day.selected {
+    background: #7054b5 !important;
+    border-color: #7054b5 !important;
+    color: #ffffff !important;
+}
+
+#monthlyAgendaGrid .monthly-day strong {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+#monthlyAgendaGrid .monthly-markers {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 5px !important;
+}
+
+#isiKalender .calendar-day.is-selected .calendar-day-number {
+    color: #ffffff !important;
+}
+
+#isiKalender .calendar-empty {
+    min-height: 48px !important;
+}
+
+#isiKalender .calendar-markers {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+}
+
+#isiKalender .calendar-markers i {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 50% !important;
+}
+/* PENANDA KEGIATAN KALENDER BULANAN */
+#monthlyAgendaGrid .monthly-markers i {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+}
+
+#monthlyAgendaGrid .monthly-markers .marker-schedule {
+    background: #7054b5 !important;
+}
+
+#monthlyAgendaGrid .monthly-markers .marker-task {
+    background: #e3a34e !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-markers .marker-schedule {
+    background: #b7a4ff !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-markers .marker-task {
+    background: #ffc875 !important;
+}
+/* PERAPIAN GRID KALENDER BULANAN */
+#monthlyAgendaGrid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(72px, auto) !important;
+    gap: 7px !important;
+    width: 100% !important;
+}
+
+#monthlyAgendaGrid .monthly-day-name {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    padding: 8px 2px !important;
+    color: #766b91 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+#monthlyAgendaGrid .monthly-empty-day {
+    min-width: 0 !important;
+    min-height: 72px !important;
+}
+
+@media (max-width: 600px) {
+    #monthlyAgendaGrid {
+        gap: 4px !important;
+        grid-auto-rows: minmax(58px, auto) !important;
+    }
+
+    #monthlyAgendaGrid .monthly-day {
+        min-height: 58px !important;
+        padding: 6px 2px !important;
+    }
+}
+/* PENANDA HARI INI - KALENDER BULANAN */
+#monthlyAgendaGrid .monthly-day.today {
+    background: #f0eaff !important;
+    border: 1px solid #7054b5 !important;
+    color: #7054b5 !important;
+}
+
+#monthlyAgendaGrid .monthly-day.today strong {
+    color: #7054b5 !important;
+}
+
+/* Tanggal terpilih tetap lebih dominan */
+#monthlyAgendaGrid .monthly-day.selected {
+    background: #7054b5 !important;
+    border-color: #7054b5 !important;
+    color: #ffffff !important;
+}
+
+#monthlyAgendaGrid .monthly-day.selected strong {
+    color: #ffffff !important;
+}
+
+/* Mode gelap */
+body.dark-mode #monthlyAgendaGrid .monthly-day.today {
+    background: #403765 !important;
+    border-color: #b7a4ff !important;
+    color: #e5dcff !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-day.today strong {
+    color: #e5dcff !important;
+}
+/* EFEK INTERAKSI TANGGAL KALENDER BULANAN */
+#monthlyAgendaGrid .monthly-day {
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease !important;
+}
+
+#monthlyAgendaGrid .monthly-day:hover {
+    border-color: #a99add !important;
+    background: #f4f0ff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(73, 48, 128, .10);
+}
+
+/* Tanggal terpilih tidak berubah saat diarahkan */
+#monthlyAgendaGrid .monthly-day.selected:hover {
+    background: #7054b5 !important;
+    border-color: #7054b5 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-day:hover {
+    background: #3b4566 !important;
+    border-color: #927bd0 !important;
+}
+
+body.dark-mode #monthlyAgendaGrid .monthly-day.selected:hover {
+    background: #7054b5 !important;
+}
+/* =====================================
+   MAT - DETAIL AGENDA TANGGAL TERPILIH
+===================================== */
+
+#daftarAgendaKalender {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 16px !important;
+}
+
+#daftarAgendaKalender > * {
+    width: 100% !important;
+    padding: 15px !important;
+    border: 1px solid #e8e2f4 !important;
+    border-radius: 13px !important;
+    background: #faf9ff !important;
+    box-sizing: border-box !important;
+    transition: .2s ease;
+}
+
+#daftarAgendaKalender > *:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(73, 48, 128, .08);
+}
+
+/* KARTU AGENDA JADWAL DAN TUGAS */
+#daftarAgendaKalender .agenda-jadwal,
+#daftarAgendaKalender .agenda-tugas {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    padding: 16px !important;
+}
+
+#daftarAgendaKalender .agenda-jadwal {
+    border-left: 4px solid #7054b5 !important;
+}
+
+#daftarAgendaKalender .agenda-tugas {
+    border-left: 4px solid #e3a34e !important;
+}
+
+#daftarAgendaKalender .agenda-label {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    color: #7964aa !important;
+}
+
+#daftarAgendaKalender .agenda-jadwal strong,
+#daftarAgendaKalender .agenda-tugas strong {
+    font-size: 14px !important;
+    color: #30264b !important;
+}
+
+#daftarAgendaKalender .agenda-jadwal p,
+#daftarAgendaKalender .agenda-tugas p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    color: #687187 !important;
+}
+
+body.dark-mode #daftarAgendaKalender .agenda-jadwal strong,
+body.dark-mode #daftarAgendaKalender .agenda-tugas strong {
+    color: #f0efff !important;
+}
+
+body.dark-mode #daftarAgendaKalender .agenda-label {
+    color: #c1b2ff !important;
+}
+
+body.dark-mode #daftarAgendaKalender .agenda-jadwal p,
+body.dark-mode #daftarAgendaKalender .agenda-tugas p {
+    color: #c1c6dc !important;
+}
+
+body.dark-mode #daftarAgendaKalender > * {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #f0efff !important;
+}
+/* =====================================
+   MAT - FIX GRID KALENDER MINGGUAN
+===================================== */
+
+.weekly-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding-bottom: 8px;
+}
+
+.weekly-grid {
+    display: grid !important;
+    grid-template-columns: 65px repeat(7, minmax(110px, 1fr)) !important;
+    grid-template-rows: 58px repeat(24, 34px) auto !important;
+    grid-auto-rows: auto !important;
+    gap: 1px !important;
+    width: 100% !important;
+    min-width: 835px !important;
+    position: relative;
+    align-items: stretch !important;
+    background: #e8e4f3;
+    border: 1px solid #e8e4f3;
+    border-radius: 12px;
+    overflow: visible !important;
+}
+
+.weekly-time-label {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 10px 3px !important;
+    background: #f5f3fb !important;
+    color: #625b80 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    box-sizing: border-box !important;
+}
+
+.weekly-day-header {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px;
+    background: #eeeafd !important;
+    color: #493080 !important;
+    text-align: center;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.weekly-empty-cell {
+    background: rgba(255,255,255,.96) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.weekly-event {
+    z-index: 2;
+    min-width: 0 !important;
+    margin: 3px !important;
+    padding: 7px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+}
+
+.weekly-event.task-event {
+    grid-row: 26 !important;
+    min-height: 55px !important;
+    height: auto !important;
+    max-height: none !important;
+    align-self: stretch !important;
+    overflow: visible !important;
+    padding: 10px !important;
+    gap: 7px !important;
+}
+
+.weekly-event.task-event span {
+    flex-shrink: 0 !important;
+}
+/* HEADER KALENDER AKADEMIK */
+.calendar-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    background: linear-gradient(120deg, #f7f9ff, #eef4ff);
+    border: 1px solid #e3eaf5;
+    border-radius: 18px;
+}
+
+.calendar-page-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.calendar-title-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #e1ebff;
+    color: #2864c5;
+    font-size: 30px;
+}
+
+.calendar-page-title .section-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #4775b9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.calendar-page-title h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.calendar-page-title p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* RINGKASAN KALENDER */
+.calendar-summary {
+    display: flex;
+    gap: 12px;
+}
+
+.calendar-summary-card {
+    min-width: 145px;
+    padding: 14px 17px;
+    background: #ffffff;
+    border: 1px solid #e5ebf4;
+    border-radius: 13px;
+}
+
+.calendar-summary-card span {
+    display: block;
+    margin-bottom: 7px;
+    color: #8492a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-summary-card strong {
+    color: #263d60;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .calendar-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calendar-summary {
+        width: 100%;
+    }
+
+    .calendar-summary-card {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-topline {
+        padding: 18px;
+    }
+
+    .calendar-page-title h2 {
+        font-size: 22px;
+    }
+
+    .calendar-summary {
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   DASHBOARD MAT - PROFESSIONAL DESIGN
+===================================== */
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* HEADER SAMBUTAN */
+.dashboard-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 205px;
+    padding: 32px 38px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #244f9b 0%, #376fc4 55%, #6b75d8 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(44, 91, 165, 0.16);
+}
+
+.dashboard-welcome::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: 100px;
+    top: -150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+}
+
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -55px;
+    bottom: -105px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.dashboard-welcome .section-label {
+    color: #d6e5ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dashboard-welcome h1 {
+    margin: 13px 0 10px;
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.dashboard-welcome p {
+    max-width: 520px;
+    margin: 0;
+    color: #e5edff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.welcome-date {
+    margin-top: 20px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome-decoration {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome-decoration span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 17px;
+    background: rgba(255,255,255,0.14);
+    font-size: 25px;
+    backdrop-filter: blur(8px);
+}
+
+/* NOTIFIKASI DEADLINE */
+.deadline-notification {
+    padding: 22px 25px;
+    border: 1px solid #e7eaf2;
+    border-left: 4px solid #e9a23b;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(31, 52, 86, 0.045);
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.notification-heading .section-label {
+    color: #d18a29;
+}
+
+.notification-heading h3 {
+    margin: 6px 0 0;
+    color: #263956;
+    font-size: 18px;
+}
+
+.notification-heading h3 span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    margin-left: 5px;
+    padding: 0 7px;
+    border-radius: 20px;
+    background: #fff1d9;
+    color: #c47c18;
+    font-size: 12px;
+}
+
+.notification-heading button,
+.section-heading button {
+    border: none;
+    background: transparent;
+    color: #3971c4;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* JUDUL BAGIAN */
+.dashboard-section-title {
+    margin-bottom: -8px;
+}
+
+.dashboard-section-title .section-label,
+.section-heading .section-label {
+    color: #7890b2;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.6px;
+}
+
+.dashboard-section-title h2 {
+    margin: 6px 0 0;
+    color: #203451;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+/* KARTU STATISTIK */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #e9edf5;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(31, 52, 86, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(31, 52, 86, 0.09);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.stat-card > div:last-child {
+    min-width: 0;
+}
+
+.stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    margin: 5px 0;
+    color: #233957;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.stat-card small {
+    color: #9aa7b8;
+    font-size: 11px;
+}
+
+.stat-blue .stat-icon {
+    background: #e9f1ff;
+    color: #3974cb;
+}
+
+.stat-purple .stat-icon {
+    background: #f0eaff;
+    color: #8663cf;
+}
+
+.stat-green .stat-icon {
+    background: #e4f7ed;
+    color: #2e9a66;
+}
+
+.stat-orange .stat-icon {
+    background: #fff1df;
+    color: #df9238;
+}
+
+.stat-red .stat-icon {
+    background: #ffebeb;
+    color: #dc6262;
+}
+
+.stat-cyan .stat-icon {
+    background: #e3f6fa;
+    color: #329db2;
+}
+
+/* AREA KONTEN UTAMA */
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.dashboard-primary-column,
+.dashboard-secondary-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* KARTU DASHBOARD */
+.dashboard-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e8edf5;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(31, 52, 86, 0.045);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 7px 0 0;
+    color: #263b59;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #edf3ff;
+    font-size: 20px;
+}
+
+/* AKTIVITAS MINGGUAN */
+.weekly-card {
+    background: linear-gradient(145deg, #ffffff, #f9fbff);
+}
+
+.week-strip {
+    min-width: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-welcome {
+        align-items: flex-start;
+        padding: 25px 22px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .notification-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-section-title h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   MAT DASHBOARD - LAYOUT REFERENSI
+========================================= */
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* BARIS ATAS: WELCOME + PROFILE */
+.dashboard-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(260px, 0.9fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.dashboard-welcome {
+    min-height: 190px;
+    padding: 30px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-radius: 19px;
+    background: linear-gradient(115deg, #315ca8, #527bd0 65%, #8178d5);
+    color: white;
+    box-shadow: 0 8px 24px rgba(57, 91, 157, 0.13);
+}
+
+.dashboard-welcome .section-label {
+    color: #dce8ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.dashboard-welcome h1 {
+    margin: 12px 0 9px;
+    color: white;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.dashboard-welcome p {
+    max-width: 490px;
+    margin: 0;
+    color: #e7edff;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.welcome-date {
+    margin-top: 17px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome-decoration {
+    display: flex;
+    gap: 10px;
+    z-index: 1;
+}
+
+.welcome-decoration span {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 21px;
+}
+
+/* KARTU PROFIL DASHBOARD */
+.dashboard-profile-card {
+    padding: 21px;
+    border: 1px solid #e8edf5;
+    border-radius: 19px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(35, 55, 90, 0.05);
+}
+
+.dashboard-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8292aa;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.profile-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #36b77b;
+    box-shadow: 0 0 0 4px #e5f7ee;
+}
+
+.dashboard-profile-content {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 21px 0;
+}
+
+.dashboard-profile-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #477bd0, #806fd0);
+    color: white;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.dashboard-profile-info {
+    min-width: 0;
+}
+
+.dashboard-profile-info h3 {
+    margin: 0 0 5px;
+    color: #253956;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-profile-info p {
+    margin: 0;
+    color: #8a98ac;
+    font-size: 12px;
+}
+
+.dashboard-profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f5;
+}
+
+.dashboard-profile-details span {
+    display: block;
+    margin-bottom: 5px;
+    color: #91a0b4;
+    font-size: 10px;
+}
+
+.dashboard-profile-details strong {
+    display: block;
+    color: #344967;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* NOTIFIKASI */
+.deadline-notification {
+    padding: 18px 22px;
+    border: 1px solid #f0e7d6;
+    border-left: 4px solid #e8a444;
+    border-radius: 15px;
+    background: #fffefa;
+    box-shadow: 0 4px 14px rgba(35, 55, 90, 0.035);
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.notification-heading h3 {
+    margin: 5px 0 0;
+    color: #34445d;
+    font-size: 16px;
+}
+
+.notification-heading .section-label {
+    color: #bd8a43;
+}
+
+/* LAYOUT UTAMA DASHBOARD MAT */
+
+#dashboard .dashboard-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.9fr);
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+}
+
+#dashboard .dashboard-left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+#dashboard .dashboard-stat-area {
+    min-width: 0;
+}
+
+#dashboard .dashboard-mini-calendar {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    align-self: stretch;
+}
+
+@media (max-width: 900px) {
+    #dashboard .dashboard-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboard .dashboard-mini-calendar {
+        height: auto;
+    }
+}
+.dashboard-section-title {
+    margin-bottom: 14px;
+}
+
+.dashboard-section-title .section-label,
+.section-heading .section-label {
+    color: #8293ad;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+}
+
+.dashboard-section-title h2 {
+    margin: 6px 0 0;
+    color: #263b59;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+/* =====================================
+   MAT - FINAL KARTU STATISTIK
+===================================== */
+
+#dashboard .dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+}
+
+#dashboard .stat-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 13px !important;
+    min-width: 0 !important;
+    min-height: 145px !important;
+    padding: 20px 16px !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 17px !important;
+    background: rgba(255, 255, 255, .94) !important;
+    box-shadow: 0 5px 16px rgba(35, 55, 90, .045) !important;
+    box-sizing: border-box !important;
+    transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+#dashboard .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35, 55, 90, .09) !important;
+}
+
+#dashboard .stat-icon {
+    width: 45px !important;
+    height: 45px !important;
+    min-width: 45px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 13px !important;
+    font-size: 21px !important;
+}
+
+#dashboard .stat-card span {
+    color: #718096 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+#dashboard .stat-card h2 {
+    margin: 5px 0 !important;
+    color: #493080 !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+}
+
+#dashboard .stat-card small {
+    color: #929fb0 !important;
+    font-size: 10px !important;
+}
+
+@media (max-width: 1100px) {
+    #dashboard .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    #dashboard .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =====================================
+   MAT - KARTU AKTIVITAS DAN PROGRES
+===================================== */
+
+#dashboard .dashboard-bottom-grid .dashboard-card {
+    padding: 22px !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 17px !important;
+    background: rgba(255, 255, 255, .95) !important;
+    box-shadow: 0 5px 17px rgba(35, 55, 90, .045) !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard .dashboard-bottom-grid .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px !important;
+}
+
+#dashboard .dashboard-bottom-grid .section-heading h2 {
+    margin: 6px 0 0 !important;
+    color: #263b59 !important;
+    font-size: 16px !important;
+    font-weight: 750 !important;
+}
+
+#dashboard .dashboard-bottom-grid .section-heading .section-label {
+    color: #8293ad !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: 1.4px !important;
+}
+
+#dashboard .dashboard-bottom-grid .section-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf3ff;
+}
+
+/* DAFTAR AKTIVITAS */
+
+#dashboard #tugasMendatang,
+#dashboard #aktivitasTerakhir,
+#dashboard #jadwalHariIni {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#dashboard #tugasMendatang > *,
+#dashboard #aktivitasTerakhir > *,
+#dashboard #jadwalHariIni > * {
+    padding: 13px 15px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #f8faff;
+    box-sizing: border-box;
+}
+
+/* PROGRES TUGAS */
+
+#dashboard #progressTugas {
+    width: 100%;
+    padding: 17px;
+    border-radius: 13px;
+    background: #f4f7fd;
+    box-sizing: border-box;
+}
+
+#dashboard #progressTugas .progress-track,
+#dashboard .progress-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e5eaf3;
+}
+
+#dashboard .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3479bd, #8299df);
+    transition: width .3s ease;
+}
+/* FINAL FIX - DASHBOARD BOTTOM */
+#dashboard .dashboard-bottom-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-column: auto !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard .dashboard-bottom-main,
+#dashboard .dashboard-bottom-side {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 20px !important;
+}
+
+#dashboard .dashboard-bottom-grid .dashboard-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+    #dashboard .dashboard-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* PERAPIAN MINI CALENDAR DASHBOARD */
+
+#dashboard .dashboard-mini-calendar {
+    padding: 24px !important;
+    overflow: hidden;
+}
+
+#dashboard .mini-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#dashboard .mini-calendar-header > span {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #344563;
+}
+
+#dashboard .mini-calendar-header select {
+    width: 100%;
+    max-width: 180px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    background: #fff;
+    color: #344563;
+}
+
+#dashboard .mini-calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+#dashboard .mini-week-day {
+    min-width: 0;
+    min-height: 76px;
+    padding: 10px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #e6ebf2;
+    border-radius: 12px;
+    background: rgba(245, 248, 253, 0.8);
+    color: #53647a;
+    cursor: pointer;
+}
+
+#dashboard .mini-week-day span:first-child {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#dashboard .mini-week-day span:last-child {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#dashboard .mini-week-day.active {
+    background: #3479bd;
+    border-color: #3479bd;
+    color: #fff;
+}
+
+#dashboard .mini-calendar-agenda {
+    border-top: 1px solid #e8edf4;
+    padding-top: 18px;
+}
+
+#dashboard .mini-agenda-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #344563;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#dashboard .mini-agenda-item {
+    display: grid;
+    grid-template-columns: 48px 9px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#dashboard .mini-agenda-time {
+    font-size: 12px;
+    color: #718096;
+}
+
+#dashboard .mini-agenda-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3479bd;
+}
+
+#dashboard .mini-agenda-name {
+    min-width: 0;
+    font-size: 13px;
+    color: #344563;
+    overflow-wrap: anywhere;
+}
+
+#dashboard .mini-agenda-empty {
+    padding: 12px 0;
+    color: #8995a5;
+    font-size: 13px;
+}
+/* =====================================
+   MAT - FINAL DASHBOARD WELCOME
+===================================== */
+
+#dashboard .dashboard-welcome {
+    position: relative !important;
+    min-height: 190px !important;
+    padding: 30px 32px !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.88) !important;
+    box-shadow: 0 6px 22px rgba(42, 68, 110, .07) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+#dashboard .dashboard-welcome h1,
+#dashboard .dashboard-welcome h2 {
+    color: #263b63 !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+}
+
+#dashboard .dashboard-welcome p {
+    color: #596982 !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+#dashboard .dashboard-welcome .section-label {
+    color: #4779ad !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+}
+
+#dashboard .welcome-date {
+    color: #718096 !important;
+}
+/* PENGINGAT DEADLINE - VERSI RINGKAS */
+
+#dashboard .deadline-notification {
+    min-height: unset !important;
+    padding: 14px 22px !important;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 16px;
+}
+
+#dashboard .deadline-notification h2 {
+    font-size: 16px !important;
+    margin: 0 !important;
+}
+
+#dashboard .deadline-notification p {
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+#dashboard .deadline-notification .section-label {
+    font-size: 10px !important;
+    margin-bottom: 3px;
+}
+
+#dashboard .deadline-notification button {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+}
+
+@media (max-width: 700px) {
+    #dashboard .deadline-notification {
+        flex-wrap: wrap;
+        padding: 12px 15px !important;
+    }
+}
+/* LONCENG NOTIFIKASI */
+
+#dashboard .deadline-notification {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#dashboard .notification-bell {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(90, 120, 170, 0.18);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    cursor: pointer;
+    font-size: 21px;
+}
+
+#dashboard .notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #e45d69;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#dashboard .notification-panel {
+    position: absolute;
+    z-index: 100;
+    top: 56px;
+    right: 0;
+    width: min(350px, calc(100vw - 40px));
+    padding: 20px;
+    border: 1px solid rgba(120,140,170,0.2);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 12px 35px rgba(35,55,90,0.16);
+    color: #344563;
+}
+
+#dashboard .notification-panel[hidden] {
+    display: none !important;
+}
+
+#dashboard .notification-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#dashboard .notification-panel-heading h3 {
+    margin: 4px 0 0;
+    font-size: 17px;
+}
+
+#dashboard .notification-close {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#dashboard .notification-all {
+    margin-top: 14px;
+    padding: 9px 0;
+    border: none;
+    background: transparent;
+    color: #3479bd;
+    font-weight: 700;
+    cursor: pointer;
+}
+#dashboard .deadline-notification {
+    position: relative !important;
+    z-index: 9999 !important;
+    pointer-events: auto !important;
+}
+
+#dashboard .notification-bell {
+    position: relative !important;
+    z-index: 10000 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+#dashboard .notification-panel {
+    z-index: 10001 !important;
+}
+/* POSISI LONCENG TANPA MENGGESER PROFIL */
+
+#dashboard .dashboard-profile-card {
+    position: relative !important;
+}
+
+#dashboard .profile-heading-actions {
+    position: absolute !important;
+    top: 22px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#dashboard .dashboard-card-heading {
+    padding-right: 75px;
+}
+
+#dashboard .deadline-notification {
+    position: relative !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#dashboard .notification-panel {
+    position: absolute !important;
+    top: 45px !important;
+    right: 0 !important;
+    z-index: 99999 !important;
+}
+/* HEADER BIRU MINI CALENDAR */
+
+#dashboard .mini-calendar-header {
+    background: linear-gradient(135deg, #3479bd, #245b99);
+    padding: 16px 20px;
+    margin: -24px -24px 20px;
+    border-radius: 16px 16px 0 0;
+}
+
+#dashboard .mini-calendar-header > span {
+    color: #ffffff;
+}
+
+#dashboard .mini-calendar-header select {
+    background: rgba(255, 255, 255, 0.95);
+    color: #344563;
+    border: none;
+}
+/* PERAPIAN TANGGAL MINI CALENDAR */
+
+#dashboard .mini-calendar-week {
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+#dashboard .mini-week-day {
+    min-height: 68px;
+    padding: 9px 2px;
+    border-radius: 10px;
+    gap: 8px;
+    transition: 0.2s ease;
+}
+
+#dashboard .mini-week-day:hover {
+    border-color: #3479bd;
+    background: #edf5ff;
+}
+
+#dashboard .mini-week-day.active {
+    background: #3479bd;
+    border-color: #3479bd;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(52, 121, 189, 0.2);
+}
+
+#dashboard .mini-week-day.active:hover {
+    background: #2869a8;
+}
+/* PERAPIAN AREA AGENDA KALENDER */
+
+#dashboard .mini-calendar-agenda {
+    border-top: 1px solid #e8edf4;
+    padding-top: 20px;
+    margin-top: 5px;
+}
+
+#dashboard .mini-agenda-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #344563;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+#dashboard .mini-agenda-item {
+    display: grid;
+    grid-template-columns: 58px 10px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#dashboard .mini-agenda-time {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#dashboard .mini-agenda-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3479bd;
+}
+
+#dashboard .mini-agenda-name {
+    color: #344563;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#dashboard .mini-agenda-empty {
+    padding: 16px 12px;
+    margin: 0;
+    border-radius: 10px;
+    background: #f5f8fc;
+    color: #8995a5;
+    font-size: 12px;
+}
+/* RESPONSIVE MINI CALENDAR */
+
+@media (max-width: 600px) {
+
+    #dashboard .dashboard-mini-calendar {
+        padding: 16px !important;
+    }
+
+    #dashboard .mini-calendar-header {
+        margin: -16px -16px 16px;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+    }
+
+    #dashboard .mini-calendar-header select {
+        max-width: 140px;
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    #dashboard .mini-calendar-week {
+        gap: 4px;
+    }
+
+    #dashboard .mini-week-day {
+        min-height: 58px;
+        padding: 6px 1px;
+        border-radius: 8px;
+    }
+
+    #dashboard .mini-week-day span:first-child {
+        font-size: 9px;
+    }
+
+    #dashboard .mini-week-day span:last-child {
+        font-size: 14px;
+    }
+}
+/* =====================================
+   MAT - MINI CALENDAR FINAL DESIGN
+===================================== */
+
+#dashboard .dashboard-mini-calendar {
+    padding: 24px !important;
+    border: 1px solid #e5ebf4 !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(35, 55, 90, .06) !important;
+    box-sizing: border-box !important;
+}
+
+/* HEADER */
+
+#dashboard .mini-calendar-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 18px 20px !important;
+    margin: -24px -24px 24px !important;
+    border-radius: 17px 17px 0 0 !important;
+    background: linear-gradient(120deg, #3479bd, #285b98) !important;
+}
+
+#dashboard .mini-calendar-header > span {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+}
+
+#dashboard .mini-calendar-header select {
+    width: auto !important;
+    min-height: 38px !important;
+    padding: 7px 12px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: #344563 !important;
+    font-size: 12px !important;
+}
+
+/* TANGGAL MINGGUAN */
+
+#dashboard .mini-calendar-week {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin-bottom: 22px !important;
+}
+
+#dashboard .mini-week-day {
+    min-width: 0 !important;
+    min-height: 72px !important;
+    padding: 9px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 11px !important;
+    background: #f7f9fd !important;
+    color: #53647a !important;
+    cursor: pointer !important;
+    transition: .2s ease !important;
+}
+
+#dashboard .mini-week-day span:first-child {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+#dashboard .mini-week-day span:last-child {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+#dashboard .mini-week-day:hover {
+    border-color: #3479bd !important;
+    background: #edf5ff !important;
+}
+
+#dashboard .mini-week-day.active {
+    border-color: #3479bd !important;
+    background: #3479bd !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 11px rgba(52, 121, 189, .2) !important;
+}
+
+/* AGENDA */
+
+#dashboard .mini-calendar-agenda {
+    margin-top: 5px !important;
+    padding-top: 19px !important;
+    border-top: 1px solid #e8edf4 !important;
+}
+
+#dashboard .mini-agenda-heading {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 14px !important;
+    color: #344563 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+#dashboard .mini-agenda-item {
+    display: grid !important;
+    grid-template-columns: 48px 9px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 11px !important;
+    padding: 12px 2px !important;
+    border-bottom: 1px solid #edf0f5 !important;
+}
+
+#dashboard .mini-agenda-time {
+    color: #718096 !important;
+    font-size: 11px !important;
+}
+
+#dashboard .mini-agenda-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #3479bd !important;
+}
+
+#dashboard .mini-agenda-name {
+    color: #344563 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere !important;
+}
+
+#dashboard .mini-agenda-empty {
+    padding: 14px !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    background: #f5f8fc !important;
+    color: #8995a5 !important;
+    font-size: 12px !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    #dashboard .dashboard-mini-calendar {
+        padding: 16px !important;
+    }
+
+    #dashboard .mini-calendar-header {
+        margin: -16px -16px 18px !important;
+        padding: 14px 16px !important;
+    }
+
+    #dashboard .mini-week-day {
+        min-height: 58px !important;
+        gap: 7px !important;
+    }
+}
+/* =====================================
+   MAT - FINAL DARK MODE DASHBOARD
+===================================== */
+
+body.dark-mode #dashboard .dashboard-welcome {
+    background: linear-gradient(120deg, #303b59, #263653) !important;
+    border-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard .dashboard-welcome h1,
+body.dark-mode #dashboard .dashboard-welcome h2 {
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard .dashboard-welcome p,
+body.dark-mode #dashboard .dashboard-welcome .section-label,
+body.dark-mode #dashboard .welcome-date {
+    color: #cbd5eb !important;
+}
+
+body.dark-mode #dashboard .dashboard-profile-card,
+body.dark-mode #dashboard .dashboard-bottom-grid .dashboard-card,
+body.dark-mode #dashboard .stat-card,
+body.dark-mode #dashboard .dashboard-mini-calendar {
+    background: #202a43 !important;
+    border-color: #414d6b !important;
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard .dashboard-profile-info h3,
+body.dark-mode #dashboard .dashboard-profile-details strong,
+body.dark-mode #dashboard .dashboard-bottom-grid .section-heading h2,
+body.dark-mode #dashboard .mini-agenda-heading,
+body.dark-mode #dashboard .mini-agenda-name,
+body.dark-mode #dashboard .stat-card h2 {
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard .dashboard-card-heading,
+body.dark-mode #dashboard .dashboard-profile-info p,
+body.dark-mode #dashboard .dashboard-profile-details span,
+body.dark-mode #dashboard .stat-card span,
+body.dark-mode #dashboard .stat-card small,
+body.dark-mode #dashboard .mini-agenda-time {
+    color: #b9c5da !important;
+}
+
+body.dark-mode #dashboard #tugasMendatang > *,
+body.dark-mode #dashboard #aktivitasTerakhir > *,
+body.dark-mode #dashboard #jadwalHariIni > *,
+body.dark-mode #dashboard #progressTugas {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard .mini-calendar-agenda {
+    border-top-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard .mini-agenda-item {
+    border-bottom-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard .mini-agenda-empty {
+    background: #293550 !important;
+    color: #b9c5da !important;
+}
+
+body.dark-mode #dashboard .mini-week-day {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #dce5f5 !important;
+}
+
+body.dark-mode #dashboard .mini-week-day.active {
+    background: #3479bd !important;
+    border-color: #3479bd !important;
+    color: #ffffff !important;
+}
+/* =====================================
+   MAT - MINI CALENDAR DARK MODE
+===================================== */
+
+body.dark-mode #dashboard .dashboard-mini-calendar {
+    background: #202a43 !important;
+    border-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard .mini-calendar-header {
+    background: linear-gradient(120deg, #303f61, #263653) !important;
+}
+
+body.dark-mode #dashboard .mini-week-day {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #dce5f5 !important;
+}
+
+body.dark-mode #dashboard .mini-week-day:hover {
+    background: #354766 !important;
+}
+
+body.dark-mode #dashboard .mini-week-day.active {
+    background: #3479bd !important;
+    border-color: #3479bd !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #dashboard .mini-agenda-heading,
+body.dark-mode #dashboard .mini-agenda-name {
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard .mini-agenda-time {
+    color: #b9c5da !important;
+}
+
+body.dark-mode #dashboard .mini-calendar-agenda,
+body.dark-mode #dashboard .mini-agenda-item {
+    border-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard .mini-agenda-empty {
+    background: #293550 !important;
+    color: #b9c5da !important;
+}
+
+/* =====================================
+   MAT - RESPONSIVE DASHBOARD
+===================================== */
+
+/* LAPTOP DAN TABLET */
+@media (max-width: 1100px) {
+    #dashboard .dashboard-content-grid {
+        grid-template-columns: minmax(0, 1fr) 320px !important;
+        gap: 16px !important;
+    }
+
+    #dashboard .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #dashboard .dashboard-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* TABLET KECIL */
+@media (max-width: 900px) {
+    #dashboard .dashboard-content-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #dashboard .dashboard-mini-calendar {
+        height: auto !important;
+    }
+
+    #dashboard .dashboard-bottom-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    #dashboard .dashboard-top-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #dashboard .dashboard-welcome {
+        min-height: 160px !important;
+        padding: 23px !important;
+    }
+
+    #dashboard .dashboard-profile-card {
+        padding: 18px !important;
+    }
+
+    #dashboard .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    #dashboard .dashboard-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #dashboard .dashboard-mini-calendar {
+        padding: 16px !important;
+    }
+
+    #dashboard .mini-calendar-header {
+        margin: -16px -16px 18px !important;
+        padding: 14px 16px !important;
+    }
+
+    #dashboard .mini-week-day {
+        min-height: 58px !important;
+        gap: 7px !important;
+    }
+
+    #dashboard .mini-week-day span:first-child {
+        font-size: 9px !important;
+    }
+
+    #dashboard .mini-week-day span:last-child {
+        font-size: 14px !important;
+    }
+}
+/* PEMILIK AGENDA KALENDER ADMIN */
+
+#dashboard .mini-agenda-detail {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+#dashboard .mini-agenda-owner {
+    color: #8995a5;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* DARK MODE */
+
+body.dark-mode #dashboard .mini-agenda-owner {
+    color: #aebbd1;
+}
+
+/* =====================================
+   MAT - PENYESUAIAN DASHBOARD DOSEN
+===================================== */
+
+#dashboard #dashboardDosen .dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+}
+
+#dashboard #dashboardDosen .stat-card {
+    min-height: 125px !important;
+    padding: 17px !important;
+}
+
+#dashboard #dashboardDosen .dashboard-bottom-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+@media (max-width: 600px) {
+    #dashboard #dashboardDosen .dashboard-stats,
+    #dashboard #dashboardDosen .dashboard-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =====================================
+   MAT - KARTU INFORMASI DASHBOARD DOSEN
+===================================== */
+
+#dashboard #dashboardDosen .dashboard-card {
+    padding: 22px !important;
+    border: 1px solid #e5ebf4 !important;
+    border-radius: 17px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(35, 55, 90, .05) !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard #dashboardDosen .section-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin-bottom: 18px !important;
+}
+
+#dashboard #dashboardDosen .section-heading h2 {
+    margin: 6px 0 0 !important;
+    color: #263b59 !important;
+    font-size: 16px !important;
+    font-weight: 750 !important;
+    line-height: 1.5 !important;
+}
+
+#dashboard #dashboardDosen .section-heading .section-label {
+    color: #8293ad !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: 1.3px !important;
+}
+
+#dashboard #dashboardDosen .section-heading button {
+    padding: 8px 12px !important;
+    border: 1px solid #dce7f5 !important;
+    border-radius: 9px !important;
+    background: #f2f7ff !important;
+    color: #3479bd !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+}
+
+#dashboard #dashboardDosen .section-heading button:hover {
+    background: #e5efff !important;
+}
+
+#dashboard #dashboardDosen .dashboard-card > div:last-child {
+    min-width: 0;
+    color: #78869b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* MODE GELAP */
+
+body.dark-mode #dashboard #dashboardDosen .dashboard-card {
+    background: #202a43 !important;
+    border-color: #414d6b !important;
+}
+
+body.dark-mode #dashboard #dashboardDosen .section-heading h2 {
+    color: #f0efff !important;
+}
+
+body.dark-mode #dashboard #dashboardDosen .dashboard-card > div:last-child {
+    color: #b9c5da;
+}
+
+body.dark-mode #dashboard #dashboardDosen .section-heading button {
+    background: #293550 !important;
+    border-color: #414d6b !important;
+    color: #b9d7ff !important;
+}
+
+/* =====================================
+   MAT - ITEM DASHBOARD DOSEN
+===================================== */
+
+#dashboard #dashboardDosen .dosen-tugas-item,
+#dashboard #dashboardDosen .dosen-pengumpulan-item,
+#dashboard #dashboardDosen .dosen-jadwal-item,
+#dashboard #dashboardDosen .dosen-catatan-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 15px;
+    margin-bottom: 11px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #f8faff;
+    transition: .2s ease;
+}
+
+#dashboard #dashboardDosen .dosen-tugas-item:hover,
+#dashboard #dashboardDosen .dosen-pengumpulan-item:hover,
+#dashboard #dashboardDosen .dosen-jadwal-item:hover,
+#dashboard #dashboardDosen .dosen-catatan-item:hover {
+    border-color: #b9d3f5;
+    transform: translateY(-2px);
+}
+
+#dashboard #dashboardDosen .dosen-tugas-item strong,
+#dashboard #dashboardDosen .dosen-pengumpulan-item strong,
+#dashboard #dashboardDosen .dosen-jadwal-item strong {
+    color: #263b59;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+#dashboard #dashboardDosen .dosen-tugas-item p,
+#dashboard #dashboardDosen .dosen-pengumpulan-item p,
+#dashboard #dashboardDosen .dosen-catatan-item p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#dashboard #dashboardDosen .dosen-tugas-item small,
+#dashboard #dashboardDosen .dosen-pengumpulan-item small,
+#dashboard #dashboardDosen .dosen-jadwal-item small,
+#dashboard #dashboardDosen .dosen-catatan-item small {
+    color: #8292a8;
+    font-size: 11px;
+}
+
+#dashboard #dashboardDosen .dosen-pengumpulan-item span {
+    align-self: flex-start;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #fff2d9;
+    color: #a66a0a;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* MODE GELAP */
+
+body.dark-mode #dashboard #dashboardDosen .dosen-tugas-item,
+body.dark-mode #dashboard #dashboardDosen .dosen-pengumpulan-item,
+body.dark-mode #dashboard #dashboardDosen .dosen-jadwal-item,
+body.dark-mode #dashboard #dashboardDosen .dosen-catatan-item {
+    background: #293550;
+    border-color: #414d6b;
+}
+
+body.dark-mode #dashboard #dashboardDosen .dosen-tugas-item strong,
+body.dark-mode #dashboard #dashboardDosen .dosen-pengumpulan-item strong,
+body.dark-mode #dashboard #dashboardDosen .dosen-jadwal-item strong {
+    color: #edf3ff;
+}
+
+body.dark-mode #dashboard #dashboardDosen .dosen-tugas-item p,
+body.dark-mode #dashboard #dashboardDosen .dosen-pengumpulan-item p,
+body.dark-mode #dashboard #dashboardDosen .dosen-catatan-item p {
+    color: #bdc9dc;
+}
+/* =====================================
+   DASHBOARD MAHASISWA - TUGAS PERKULIAHAN
+===================================== */
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan {
+    width: 100%;
+    margin-top: 22px;
+}
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan .dashboard-section-header {
+    margin-bottom: 18px;
+}
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan .dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan .stat-card {
+    min-height: 115px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan .stat-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+#dashboardMahasiswa #ringkasanTugasPerkuliahan .stat-card h2 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0;
+    color: #443078;
+}
+
+/* PANEL DAFTAR TUGAS */
+
+#dashboardMahasiswa #panelDaftarTugasPerkuliahan {
+    width: 100%;
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+#dashboardMahasiswa #panelDaftarTugasPerkuliahan .dashboard-section-header {
+    margin-bottom: 18px;
+}
+
+#dashboardDaftarTugasPerkuliahan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#dashboardDaftarTugasPerkuliahan .dashboard-task-item {
+    padding: 17px 20px;
+    border: 1px solid #e5eaf3;
+    border-radius: 14px;
+    background: #f8faff;
+    line-height: 1.6;
+}
+
+#dashboardDaftarTugasPerkuliahan .dashboard-task-item strong {
+    display: block;
+    color: #26365b;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+#dashboardDaftarTugasPerkuliahan .dashboard-task-item p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    #dashboardMahasiswa #ringkasanTugasPerkuliahan .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    #dashboardMahasiswa #panelDaftarTugasPerkuliahan {
+        padding: 17px;
+    }
+}
