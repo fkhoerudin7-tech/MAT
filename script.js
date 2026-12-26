@@ -2492,6 +2492,9 @@ for (let menit = 7 * 60; menit < 19 * 60; menit += 30) {
 }
 
     // Jadwal kuliah
+    console.log("DATA JADWAL KALENDER:", jadwal);
+console.log("JUMLAH JADWAL KALENDER:", jadwal.length);
+    
     jadwal.forEach(item => {
         const indeksHari = namaHariMingguan.findIndex(
             nama => nama.toLowerCase() ===
