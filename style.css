@@ -8348,3 +8348,25 @@ body.dark-mode #dashboard #dashboardDosen .dosen-catatan-item p {
         padding: 17px;
     }
 }
+/* KALENDER MINGGUAN - HANYA NAMA MATA KULIAH */
+.weekly-event.schedule-event {
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 6px !important;
+}
+
+.weekly-event.schedule-event strong {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+}
+
+body.dark-mode .weekly-event.schedule-event {
+    color: #eee8ff !important;
+}

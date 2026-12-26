@@ -2301,20 +2301,12 @@ function tampilkanAgendaKalender() {
     let isi = "";
 
     jadwalHari.forEach(item => {
-        isi += `
-            <div class="dashboard-task-item agenda-jadwal">
-                <span class="agenda-label">
-    ${rolePenggunaMAT === "dosen" ? "JADWAL MENGAJAR" :
-      rolePenggunaMAT === "admin" ? "PEMANTAUAN JADWAL" :
-      "JADWAL KULIAH"}
-</span>
-                <strong>📘 ${item.nama}</strong>
-                <p>Waktu: ${item.mulai || "-"} - ${item.selesai || "-"}</p>
-                <p>Dosen: ${item.dosen || "-"}</p>
-                <p>Ruang: ${item.ruang || "-"}</p>
-            </div>
-        `;
-    });
+    isi += `
+        <div class="dashboard-task-item agenda-jadwal">
+            <strong>${item.nama || "Mata Kuliah"}</strong>
+        </div>
+    `;
+});
 
     tugasHari.forEach(item => {
         isi += `
