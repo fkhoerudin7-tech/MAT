@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Manajemen Akademik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- ================================= -->
+<!-- HALAMAN AUTENTIKASI MAT -->
+<!-- ================================= -->
+
+<div id="halamanAuth" class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <h1>MAT</h1>
+            <p>Manajemen Akademik Terpadu</p>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <div id="formLogin">
+
+            <h2>Selamat Datang</h2>
+            <p>Silakan masuk ke akun MAT Anda.</p>
+
+            <form id="loginForm">
+
+                <label>Jenis Pengguna</label>
+                <select id="loginJenis" required>
+    <option value="mahasiswa">Mahasiswa</option>
+    <option value="dosen">Dosen</option>
+    <option value="admin">Admin MAT</option>
+</select>
+                <div id="wadahTipeIdentitas">
+    <label id="labelTipeIdentitas">Jenis Identitas</label>
+    <select id="loginTipeIdentitas" name="loginTipeIdentitas" required>
+    <option value="nim">NIM</option>
+    <option value="nip">Nomor Identitas Dosen</option>
+    <option value="admin">Nomor Identitas Admin</option>
+</select>
+</div>
+
+<label id="labelNomorIdentitas">Nomor Identitas</label>
+<input
+    type="text"
+    id="loginIdentitas"
+    placeholder="Masukkan NIM"
+    required
+>
+
+<label>Kata Sandi</label>
+<input
+    type="password"
+    id="loginPassword"
+    placeholder="Masukkan kata sandi"
+    required
+>
+
+<button type="submit">Masuk</button>
+
+</form>
+
+<p class="auth-switch">
+    Belum memiliki akun?
+    <button type="button" id="tombolKeDaftar">
+        Daftar Akun
+    </button>
+</p>
+
+</div>
+
+<!-- FORM PENDAFTARAN -->
+<div id="formDaftar" style="display:none;">
+
+    <h2>Buat Akun MAT</h2>
+    <p>Lengkapi data untuk membuat akun.</p>
+
+    <form id="daftarForm">
+
+        <label>Nama Lengkap</label>
+        <input
+            type="text"
+            id="daftarNama"
+            placeholder="Masukkan nama lengkap"
+            required
+        >
+
+        <label>Jenis Pengguna</label>
+        <select id="daftarJenis" required>
+            <option value="mahasiswa">Mahasiswa</option>
+            <option value="dosen">Dosen</option>
+        </select>
+
+        <label id="labelDaftarIdentitas">NIM</label>
+        <input
+    type="text"
+    id="daftarIdentitas"
+    placeholder="Masukkan NIM"
+    required
+>
+        >
+
+        <label>Email Aktif</label>
+        <input
+            type="email"
+            id="daftarEmail"
+            placeholder="Masukkan email aktif"
+            required
+        >
+
+        <label>Kata Sandi</label>
+        <input
+            type="password"
+            id="daftarPassword"
+            placeholder="Minimal 8 karakter"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Daftar Akun</button>
+
+    </form>
+
+        <p class="auth-switch">
+        Sudah memiliki akun?
+        <button type="button" id="tombolKeLogin">
+            Login
+        </button>
+    </p>
+
+</div>
+
+</div>  <!-- Penutup auth-card -->
+</div>  <!-- Penutup halamanAuth -->
+
+<!-- HEADER -->
+<header id="headerUtama" class="hero-heading" style="display:none;">
+        <p>STUDENT ACADEMIC MANAGEMENT</p>
+        <h1>Selamat Datang</h1>
+        <div class="heading-decoration">
+            <span></span>
+            ✦
+            <span></span>
+        </div>
+        <small>Plan. Learn. Grow.</small>
+        <span id="namaPengguna" hidden>Faisal</span>
+        <span id="ilustrasiMahasiswa" hidden></span>
+    </header>
+
+    <div class="app" id="aplikasiUtama" style="display:none;">
+
+
+<!-- SIDEBAR NAVIGASI MAT -->
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>✿</h2>
+        <p>MAT</p>
+    </div>
+
+    <div class="sidebar-menu">
+
+        <!-- Tetap dipertahankan untuk kompatibilitas JavaScript -->
+        <button type="button" id="btnBukaMenu"
+                class="menu-toggle" hidden>
+        </button>
+
+        <nav id="menuDropdown" class="menu-dropdown">
+
+            <button type="button" class="menu-panel"
+                    data-page="dashboard" title="Dashboard">
+                <span>⌂</span>
+                <strong>Dashboard</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="jadwal" title="Jadwal Kuliah">
+                <span>▦</span>
+                <strong>Jadwal Kuliah</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="kalender" title="Kalender Akademik">
+                <span>▣</span>
+                <strong>Kalender Akademik</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="tugas" title="Manajemen Tugas">
+                <span>✓</span>
+                <strong>Manajemen Tugas</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="tugasPerkuliahan" title="Tugas Perkuliahan">
+                <span>▤</span>
+                <strong>Tugas Perkuliahan</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="catatan" title="Catatan Akademik">
+                <span>▧</span>
+                <strong>Catatan Akademik</strong>
+            </button>
+
+            <button type="button" class="menu-panel"
+                    data-page="profil" title="Profil">
+                <span>⚙</span>
+                <strong>Profil dan Pengaturan</strong>
+            </button>
+
+        </nav>
+
+        <button type="button" id="tombolLogout"
+                class="menu-panel logout-button"
+                title="Keluar dari MAT">
+            <span>⇥</span>
+            <strong>Keluar dari MAT</strong>
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+        <main class="content">
+            
+
+<!-- HALAMAN DASHBOARD MAT -->
+<section id="dashboard" class="dashboard-content">
+
+    <!-- BARIS ATAS -->
+    <div class="dashboard-top-grid">
+
+        <!-- BANNER SAMBUTAN -->
+        <div class="dashboard-welcome">
+            <div class="welcome-content">
+                <span class="section-label">MANAGEMENT ACADEMIC TERPADU</span>
+                <h1>Selamat Datang Kembali! 👋</h1>
+                <p>
+                    Mari kelola kegiatan akademikmu dengan lebih teratur
+                    dan raih pencapaian terbaik setiap harinya.
+                </p>
+                <div class="welcome-date" id="tanggalHariIni"></div>
+            </div>
+
+            <div class="welcome-decoration">
+                <span>🎓</span>
+                <span>📚</span>
+                <span>✨</span>
+            </div>
+        </div>
+
+        <!-- PROFIL SINGKAT -->
+        <div class="dashboard-card dashboard-profile-card">
+
+    <div class="dashboard-card-heading">
+        <span>MY PROFILE</span>
+
+        <div class="profile-heading-actions">
+            <span class="profile-status-dot"></span>
+
+            <!-- LONCENG NOTIFIKASI -->
+            <div class="deadline-notification" id="notifikasiDeadline">
+
+                <button type="button"
+                    class="notification-bell"
+                    onclick="toggleNotifikasiDeadline()"
+                    aria-label="Buka pengingat deadline">
+
+                    <span class="bell-icon">🔔</span>
+                    <span id="jumlahNotifikasi" class="notification-count">0</span>
+                </button>
+
+                <div class="notification-panel"
+                    id="panelNotifikasiDeadline" hidden>
+
+                    <div class="notification-panel-heading">
+                        <div>
+                            <span class="section-label">TASK REMINDER</span>
+                            <h3>Pengingat Deadline</h3>
+                        </div>
+
+                        <button type="button"
+                            class="notification-close"
+                            onclick="toggleNotifikasiDeadline()">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div id="daftarNotifikasi">
+                        <p>Belum ada pengingat tugas.</p>
+                    </div>
+
+                    <button type="button"
+                        class="notification-all"
+                        onclick="bukaHalaman('tugas')">
+                        Lihat Semua Tugas →
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-profile-content">
+        <div class="dashboard-profile-avatar" id="dashboardProfilAvatar">
+            F
+        </div>
+
+        
+<div class="dashboard-profile-info">
+    <h3 id="dashboardProfilNama">Pengguna MAT</h3>
+    <p id="dashboardProfilRole">Mahasiswa</p>
+</div>
+
+    </div>
+
+        
+<div class="dashboard-profile-details">
+    <div>
+        <span id="dashboardLabelIdentitas">NIM</span>
+        <strong id="dashboardProfilNim">-</strong>
+    </div>
+    <div id="dashboardWadahKelas">
+        <span>Kelas</span>
+        <strong id="dashboardProfilKelas">-</strong>
+    </div>
+</div>
+
+
+</div>
+
+</div> <!-- PENUTUP DASHBOARD-TOP-GRID -->
+
+<!-- AREA KONTEN UTAMA -->
+<div class="dashboard-content-grid">
+
+    <!-- KOLOM KIRI -->
+    <div id="dashboardMahasiswa" class="dashboard-left-column">
+
+    <!-- STATISTIK AKADEMIK -->
+    <div class="dashboard-stat-area">
+            <div class="dashboard-section-title">
+                <span class="section-label">ACADEMIC OVERVIEW</span>
+                <h2>Ringkasan Akademik</h2>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card stat-blue">
+                    <div class="stat-icon">📋</div>
+                    <div>
+                        <span>Total Tugas Aktif</span>
+                        <h2 id="totalTugas">0</h2>
+                        <small>Tugas belum selesai</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-purple">
+                    <div class="stat-icon">⏳</div>
+                    <div>
+                        <span>Segera Deadline</span>
+                        <h2 id="totalMendatang">0</h2>
+                        <small>Dalam 7 hari ke depan</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-green">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <span>Tugas Selesai</span>
+                        <h2 id="totalTugasSelesai">0</h2>
+                        <small>Tugas telah diselesaikan</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-orange">
+                    <div class="stat-icon">📅</div>
+                    <div>
+                        <span>Jadwal Kuliah</span>
+                        <h2 id="totalJadwal">0</h2>
+                        <small>Total jadwal tersimpan</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-red">
+                    <div class="stat-icon">⚠️</div>
+                    <div>
+                        <span>Tugas Terlambat</span>
+                        <h2 id="totalTerlambat">0</h2>
+                        <small>Melewati batas pengumpulan</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-cyan">
+                    <div class="stat-icon">⌛</div>
+                    <div>
+                        <span>Deadline Dekat</span>
+                        <h2 id="totalDeadlineDekat">0</h2>
+                        <small>Maksimal 2 hari lagi</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+<!-- RINGKASAN TUGAS PERKULIAHAN -->
+<div class="dashboard-stat-area" id="ringkasanTugasPerkuliahan">
+    <div class="dashboard-section-header">
+        <h3>Ringkasan Tugas Perkuliahan</h3>
+        <p>Informasi tugas dari dosen dan hasil pengumpulan.</p>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card stat-blue">
+            <span>Total Tugas Perkuliahan</span>
+            <h2 id="jumlahTugasPerkuliahan">0</h2>
+        </div>
+
+        <div class="stat-card stat-green">
+            <span>Tugas Dikumpulkan</span>
+            <h2 id="jumlahTugasDikumpulkan">0</h2>
+        </div>
+
+        <div class="stat-card stat-purple">
+            <span>Tugas Sudah Dinilai</span>
+            <h2 id="jumlahTugasDinilai">0</h2>
+        </div>
+
+        <div class="stat-card stat-orange">
+            <span>Belum Dikumpulkan</span>
+            <h2 id="jumlahTugasBelumDikumpulkan">0</h2>
+        </div>
+    </div>
+</div>
+
+<!-- DAFTAR TUGAS PERKULIAHAN -->
+<div class="dashboard-card" id="panelDaftarTugasPerkuliahan">
+    <div class="dashboard-section-header">
+        <h3>Daftar Tugas Perkuliahan</h3>
+        <p>Status pengumpulan dan hasil penilaian tugas.</p>
+    </div>
+
+    <div id="dashboardDaftarTugasPerkuliahan">
+        <p>Memuat tugas perkuliahan...</p>
+    </div>
+</div>
+
+<!-- AREA BAWAH -->
+<div class="dashboard-bottom-grid">
+
+      <!-- KOLOM KIRI -->
+<div class="dashboard-bottom-main">
+
+    <div class="dashboard-card">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">UPCOMING TASKS</span>
+                <h2>🕒 Tugas Segera Datang</h2>
+            </div>
+
+            <button type="button" onclick="bukaHalaman('tugas')">
+                Lihat Semua →
+            </button>
+        </div>
+                <div id="tugasMendatang">
+                    <p>Belum ada tugas mendekati deadline.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">RECENT ACTIVITY</span>
+                        <h2>🔔 Aktivitas Terakhir</h2>
+                    </div>
+                </div>
+
+                <div id="aktivitasTerakhir">
+                    <p>Belum ada aktivitas terbaru.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KOLOM KANAN -->
+        <div class="dashboard-bottom-side">
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">ACADEMIC PROGRESS</span>
+                        <h2>📈 Progress Tugas</h2>
+                    </div>
+                </div>
+
+                <div id="progressTugas">
+                    <p>Belum ada data tugas.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">COMPLETED TASKS</span>
+                        <h2>✅ Tugas Selesai</h2>
+                    </div>
+                </div>
+
+                <div id="tugasSelesai">
+                    <p>Belum ada tugas yang diselesaikan.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+        </div> <!-- PENUTUP DASHBOARD-LEFT-COLUMN -->
+
+    
+<!-- =====================================
+     DASHBOARD KHUSUS DOSEN MAT
+===================================== -->
+<div id="dashboardDosen"
+     class="dashboard-left-column"
+     style="display: none;">
+
+    <!-- RINGKASAN MENGAJAR -->
+    <div class="dashboard-stat-area">
+
+        <div class="dashboard-section-title">
+            <span class="section-label">LECTURER OVERVIEW</span>
+            <h2>Ringkasan Aktivitas Mengajar</h2>
+        </div>
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card stat-blue">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <span>Total Jadwal Mengajar</span>
+                    <h2 id="dosenTotalJadwal">0</h2>
+                    <small>Jadwal tersimpan</small>
+                </div>
+            </div>
+
+            <div class="stat-card stat-purple">
+                <div class="stat-icon">📝</div>
+                <div>
+                    <span>Tugas Dibuat</span>
+                    <h2 id="dosenTotalTugas">0</h2>
+                    <small>Total tugas perkuliahan</small>
+                </div>
+            </div>
+
+            <div class="stat-card stat-green">
+                <div class="stat-icon">📥</div>
+                <div>
+                    <span>Pengumpulan Mahasiswa</span>
+                    <h2 id="dosenTotalPengumpulan">0</h2>
+                    <small>Total berkas terkumpul</small>
+                </div>
+            </div>
+
+            <div class="stat-card stat-orange">
+                <div class="stat-icon">📋</div>
+                <div>
+                    <span>Perlu Dinilai</span>
+                    <h2 id="dosenPerluDinilai">0</h2>
+                    <small>Pengumpulan belum dinilai</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- INFORMASI TUGAS DAN PENGUMPULAN -->
+    <div class="dashboard-bottom-grid">
+
+        <div class="dashboard-bottom-main">
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">LECTURER ASSIGNMENTS</span>
+                        <h2>📘 Tugas Perkuliahan Terbaru</h2>
+                    </div>
+
+                    <button type="button"
+                        onclick="bukaHalaman('tugasPerkuliahan')">
+                        Lihat Semua →
+                    </button>
+                </div>
+
+                <div id="dosenDaftarTugas">
+                    <p>Belum ada data tugas perkuliahan.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">STUDENT SUBMISSIONS</span>
+                        <h2>📥 Pengumpulan Terbaru</h2>
+                    </div>
+                </div>
+
+                <div id="dosenPengumpulanTerbaru">
+                    <p>Belum ada data pengumpulan mahasiswa.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-bottom-side">
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">UPCOMING SCHEDULE</span>
+                        <h2>📅 Jadwal Mengajar</h2>
+                    </div>
+
+                    <button type="button"
+                        onclick="bukaHalaman('jadwal')">
+                        Lihat →
+                    </button>
+                </div>
+
+                <div id="dosenJadwalBerikutnya">
+                    <p>Belum ada jadwal mengajar.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">TEACHING NOTES</span>
+                        <h2>📒 Catatan Akademik</h2>
+                    </div>
+                </div>
+
+                <div id="dosenCatatanDashboard">
+                    <p>Belum ada catatan akademik.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- PENUTUP DASHBOARD DOSEN -->
+
+
+    <!-- KALENDER MINGGUAN DASHBOARD -->
+    <div class="dashboard-card dashboard-mini-calendar">
+
+        <div class="mini-calendar-header">
+            <span>MY CALENDAR</span>
+
+            <select id="dashboardPilihBulan">
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5">Juni</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember</option>
+            </select>
+        </div>
+
+        <div class="mini-calendar-week" id="dashboardMiniCalendarGrid"></div>
+
+        <div class="mini-calendar-agenda">
+            <div class="mini-agenda-heading">
+                <span id="dashboardTanggalAgenda">AGENDA HARI INI</span>
+                <span>•••</span>
+            </div>
+
+            <div id="dashboardDaftarAgenda">
+                <p class="mini-agenda-empty">Belum ada agenda.</p>
+            </div>
+        </div>
+
+    </div> <!-- PENUTUP DASHBOARD-MINI-CALENDAR -->
+
+</div> <!-- PENUTUP DASHBOARD-CONTENT-GRID -->
+
+    <!-- DIPERTAHANKAN UNTUK JAVASCRIPT -->
+    <span id="totalCatatan" hidden>0</span>
+
+</section>
+
+            <!-- HALAMAN JADWAL -->
+            <section class="card" id="jadwal" style="display:none;">
+                <div class="page-heading">
+                    <div>
+                        <span class="section-label">ACADEMIC SCHEDULE</span>
+                        <h2>Jadwal Kuliah</h2>
+                        <p>Kelola jadwal perkuliahan secara teratur.</p>
+                    </div>
+                    <span class="page-icon">📅</span>
+                </div>
+
+                <div class="schedule-form">
+                    <label>Nama Mata Kuliah</label>
+                    <input id="jadwalInput" type="text" placeholder="Contoh: Manajemen Pendidikan Islam">
+
+                    <label>Hari Perkuliahan</label>
+                    <select id="hariInput">
+                        <option value="">Pilih hari</option>
+                        <option>Senin</option>
+                        <option>Selasa</option>
+                        <option>Rabu</option>
+                        <option>Kamis</option>
+                        <option>Jumat</option>
+                        <option>Sabtu</option>
+                    </select>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Jam Mulai</label>
+                            <input id="jamMulai" type="time">
+                        </div>
+                        <div>
+                            <label>Jam Selesai</label>
+                            <input id="jamSelesai" type="time">
+                        </div>
+                    </div>
+
+                    <label>Nama Dosen</label>
+                    <input id="dosenInput" type="text" placeholder="Masukkan nama dosen">
+
+                    <label>Ruang Kelas</label>
+                    <input id="ruangInput" type="text" placeholder="Contoh: Gedung G 103">
+
+                    <button onclick="tambahJadwal()">+ Simpan Jadwal</button>
+                </div>
+
+                <div class="schedule-result">
+                    <h3>Daftar Jadwal Perkuliahan</h3>
+                    <div id="daftarJadwal"></div>
+                </div>
+            </section>
+
+
+<!-- HALAMAN KALENDER AKADEMIK -->
+<section class="card calendar-page" id="kalender">
+
+    <!-- JUDUL DAN RINGKASAN -->
+    <div class="calendar-topline">
+
+        <div class="calendar-page-title">
+            <div class="calendar-title-icon">▦</div>
+
+            <div>
+                <span class="section-label">ACADEMIC CALENDAR</span>
+                <h2>Kalender Akademik</h2>
+                <p>Atur jadwal perkuliahan dan pantau kegiatan akademik Anda.</p>
+            </div>
+        </div>
+
+        <div class="calendar-summary">
+
+            <div class="calendar-summary-card">
+                <span>Semester Aktif</span>
+                <strong>Ganjil 2026/2027</strong>
+            </div>
+
+            <div class="calendar-summary-card">
+                <span>Total Kegiatan</span>
+                <strong id="totalKegiatanKalender">0 Agenda</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AREA UTAMA KALENDER -->
+    <div class="calendar-workspace">
+
+        <!-- KOLOM KIRI -->
+        <div class="calendar-left-column">
+
+            <!-- KALENDER BULANAN -->
+            <div class="mini-calendar-card">
+
+                <div class="mini-calendar-heading">
+                    <h3 id="judulBulanKalender">Desember 2026</h3>
+
+                    <div class="mini-calendar-controls">
+                        <button type="button" id="bulanSebelumnya">‹</button>
+                        <button type="button" id="bulanBerikutnya">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays">
+    <span>Sen</span>
+    <span>Sel</span>
+    <span>Rab</span>
+    <span>Kam</span>
+    <span>Jum</span>
+    <span>Sab</span>
+    <span>Min</span>
+</div>
+
+                <div id="isiKalender" class="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                    <span>
+                        <i class="legend-schedule"></i>
+                        Jadwal Kuliah
+                    </span>
+
+                    <span>
+                        <i class="legend-task"></i>
+                        Deadline Tugas
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- AGENDA AKADEMIK -->
+            <div class="calendar-agenda-card">
+
+                <div class="agenda-card-heading">
+                    <h3>♟ Agenda Akademik</h3>
+                    <span>AGENDA</span>
+                </div>
+
+                <div class="calendar-search">
+                    <input
+                        type="text"
+                        id="cariAgendaKalender"
+                        placeholder="Cari agenda akademik..."
+                    >
+                </div>
+
+                <div class="agenda-list">
+
+                    <h4 id="judulDetailKalender">
+                        Agenda Hari Ini
+                    </h4>
+
+                    <div id="daftarAgendaKalender">
+                        <p>Pilih tanggal untuk melihat agenda akademik.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- KOLOM KANAN -->
+        <div class="weekly-calendar-card">
+
+            <div class="weekly-calendar-heading">
+                <h3>▦ Jadwal Perkuliahan</h3>
+
+                <div class="calendar-view-switch">
+                    <button
+                        type="button"
+                        id="weeklyViewWeekly"
+                        class="active"
+                    >
+                        Mingguan
+                    </button>
+
+                    <button
+                        type="button"
+                        id="weeklyViewMonthly"
+                    >
+                        Bulanan
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGASI MINGGU -->
+            <div class="week-navigation">
+
+                <button type="button" id="weeklyPrev">‹</button>
+
+                <strong id="weeklyRangeLabel">
+                    Memuat rentang tanggal...
+                </strong>
+
+                <button type="button" id="weeklyNext">›</button>
+
+            </div>
+
+            <!-- TAMPILAN MINGGUAN -->
+            <div id="weeklyCalendarView">
+
+                <div class="weekly-table-wrap">
+                    <div
+                        class="weekly-grid"
+                        id="weeklyCalendarGrid"
+                    >
+                        <div class="weekly-time-label">Waktu</div>
+                        <div class="weekly-day-header">Senin</div>
+                        <div class="weekly-day-header">Selasa</div>
+                        <div class="weekly-day-header">Rabu</div>
+                        <div class="weekly-day-header">Kamis</div>
+                        <div class="weekly-day-header">Jumat</div>
+                        <div class="weekly-day-header">Sabtu</div>
+                        <div class="weekly-day-header">Minggu</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAMPILAN BULANAN -->
+            <div
+                id="monthlyAgendaView"
+                class="monthly-agenda-view"
+                hidden
+            >
+                <div
+                    id="monthlyAgendaGrid"
+                    class="monthly-agenda-grid"
+                ></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- HALAMAN TUGAS -->
+            <section class="card" id="tugas" style="display:none;">
+                <div class="page-heading">
+                    <div>
+                        <span class="section-label">TASK MANAGEMENT</span>
+                        <h2>Manajemen Tugas</h2>
+                        <p>Catat dan pantau perkembangan tugas perkuliahan.</p>
+                    </div>
+                    <span class="page-icon">📝</span>
+                </div>
+
+                <div class="schedule-form">
+                    <label>Nama Tugas</label>
+                    <input id="tugasInput" type="text" placeholder="Contoh: Makalah Manajemen Pendidikan">
+
+                    <label>Mata Kuliah</label>
+                    <input id="mataKuliahTugas" type="text" placeholder="Masukkan nama mata kuliah">
+
+                    <label>Deskripsi Tugas</label>
+                    <textarea id="deskripsiTugas" placeholder="Tuliskan gambaran singkat isi tugas..."></textarea>
+
+                    <label>Batas Pengumpulan</label>
+                    <input id="deadlineTugas" type="date">
+
+                    <label>Prioritas Tugas</label>
+                    <select id="prioritasTugas">
+                        <option value="">Pilih prioritas</option>
+                        <option value="Tinggi">Tinggi</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Rendah">Rendah</option>
+                    </select>
+
+                    <button onclick="tambahTugas()">+ Simpan Tugas</button>
+                </div>
+
+                <div class="schedule-result">
+                    <h3>Daftar Tugas</h3>
+
+                    <div class="task-summary">
+                        <div>
+                            <span>Total Tugas</span>
+                            <strong id="ringkasanTotal">0</strong>
+                        </div>
+                        <div>
+                            <span>Belum Selesai</span>
+                            <strong id="ringkasanAktif">0</strong>
+                        </div>
+                        <div>
+                            <span>Sudah Selesai</span>
+                            <strong id="ringkasanSelesai">0</strong>
+                        </div>
+                    </div>
+<div class="task-progress-summary">
+    <div class="task-progress-heading">
+        <strong>Progress Penyelesaian</strong>
+        <span id="persentaseTugas">0%</span>
+    </div>
+
+    <div class="task-progress-track">
+        <div id="barProgressTugas"></div>
+    </div>
+
+    <small id="keteranganProgressTugas">
+        0 dari 0 tugas telah diselesaikan.
+    </small>
+</div>
+                    <input type="text" id="cariTugas" placeholder="🔍 Cari nama tugas atau mata kuliah...">
+
+                    <select id="filterStatusTugas">
+                        <option value="semua">Semua Tugas</option>
+                        <option value="aktif">Belum Selesai</option>
+                        <option value="selesai">Sudah Selesai</option>
+                    </select>
+                    <select id="filterPrioritasTugas">
+    <option value="semua">Semua Prioritas</option>
+    <option value="Tinggi">Prioritas Tinggi</option>
+    <option value="Sedang">Prioritas Sedang</option>
+    <option value="Rendah">Prioritas Rendah</option>
+</select>
+<select id="filterMataKuliah">
+    <option value="semua">Semua Mata Kuliah</option>
+</select>
+
+                    <select id="urutkanTugas">
+                        <option value="terbaru">Deadline Terdekat</option>
+                        <option value="terjauh">Deadline Terjauh</option>
+                        <option value="nama">Nama Tugas (A-Z)</option>
+                    </select>
+
+                    <ul id="daftarTugas"></ul>
+                </div>
+            </section>
+
+            <!-- HALAMAN TUGAS PERKULIAHAN -->
+<section class="card" id="tugasPerkuliahan" style="display:none;">
+
+    <div class="page-heading">
+        <div>
+            <span class="section-label">COURSE ASSIGNMENTS</span>
+            <h2>Tugas Perkuliahan</h2>
+            <p>Kelola tugas perkuliahan, pengumpulan, dan penilaian akademik.</p>
+        </div>
+        <span class="page-icon">📑</span>
+    </div>
+
+    <!-- AREA DOSEN -->
+    <div id="areaDosenTugas" style="display:none;">
+
+        <div class="schedule-form">
+            <h3>Buat Tugas Perkuliahan</h3>
+
+            <label>Mata Kuliah</label>
+            <select id="pilihMataKuliahTugas">
+                <option value="">Pilih mata kuliah</option>
+            </select>
+
+            <label>Judul Tugas</label>
+            <input
+                type="text"
+                id="judulTugasKuliah"
+                placeholder="Masukkan judul tugas"
+            >
+
+            <label>Deskripsi Tugas</label>
+            <textarea
+                id="deskripsiTugasKuliah"
+                placeholder="Tuliskan instruksi pengerjaan tugas..."
+            ></textarea>
+
+            <label>Batas Pengumpulan</label>
+            <input type="datetime-local" id="deadlineTugasKuliah">
+
+            <button type="button" onclick="buatTugasPerkuliahan()">
+                + Buat Tugas
+            </button>
+        </div>
+
+        <div class="schedule-result">
+            <h3>Daftar Tugas yang Dibuat</h3>
+            <div id="daftarTugasDosen">
+                <p>Belum ada tugas perkuliahan.</p>
+            </div>
+        </div>
+
+        <div class="schedule-result">
+            <h3>Pengumpulan Mahasiswa</h3>
+            <div id="daftarPengumpulanDosen">
+                <p>Belum ada pengumpulan tugas.</p>
+            </div>
+        </div>
+
+    </div>
+
+<!-- AREA ADMIN MAT -->
+<div id="areaAdminMAT" style="display:none;">
+
+    <div class="schedule-result">
+        <h3>Pengelolaan Pengguna MAT</h3>
+        <p>Kelola akun mahasiswa dan dosen yang terdaftar.</p>
+
+        <div id="daftarPenggunaMAT">
+            <p>Memuat data pengguna...</p>
+        </div>
+    </div>
+
+</div>
+
+   <!-- AREA MAHASISWA -->
+<div id="areaMahasiswaTugas" style="display:none;">
+
+    <div class="schedule-result">
+        <h3>Daftar Tugas dari Dosen</h3>
+        <div id="daftarTugasMahasiswa">
+            <p>Belum ada tugas perkuliahan.</p>
+        </div>
+    </div>
+
+    <!-- FORM PENGUMPULAN FILE -->
+    <div id="formPengumpulanTugas"></div>
+
+    <div class="schedule-result">
+        <h3>Pengumpulan dan Penilaian</h3>
+        <div id="daftarHasilTugas">
+            <p>Belum ada hasil pengumpulan tugas.</p>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<!-- HALAMAN CATATAN -->
+            <section class="card" id="catatan" style="display:none;">
+                <div class="page-heading">
+                    <div>
+                        <span class="section-label">ACADEMIC NOTES</span>
+                        <h2>Catatan Akademik</h2>
+                        <p>Simpan materi, ide, dan informasi penting perkuliahan.</p>
+                    </div>
+                    <span class="page-icon">📚</span>
+                </div>
+
+                <textarea id="catatanInput" placeholder="Tulis catatan perkuliahan..."></textarea>
+                <button onclick="tambahCatatan()">Simpan Catatan</button>
+                <ul id="daftarCatatan"></ul>
+            </section>
+
+            
+<!-- HALAMAN PROFIL -->
+<section class="card" id="profil" style="display:none;">
+
+    <div class="page-heading">
+        <div>
+            <span class="section-label">USER PROFILE</span>
+            <h2>Profil Pengguna</h2>
+            <p>Informasi akun dan identitas akademik.</p>
+        </div>
+        <span class="page-icon">👤</span>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar" id="profilAvatar">
+            F
+        </div>
+
+        
+<div class="profile-information">
+    <span class="section-label" id="profilJenisAkun">STUDENT ACCOUNT</span>
+    <h3 id="profilNama">Pengguna MAT</h3>
+    <p id="profilRole">Mahasiswa</p>
+</div>
+
+    </div>
+
+    <div class="profile-details">
+
+        
+<div class="profile-detail-item">
+    <span id="labelProfilIdentitas">Nomor Induk Mahasiswa</span>
+    <strong id="profilNim">-</strong>
+</div>
+
+<div class="profile-detail-item" id="wadahProfilKelas">
+    <span>Kelas</span>
+    <strong id="profilKelas">-</strong>
+</div>
+
+<div class="profile-detail-item">
+    <span>Email</span>
+    <strong id="profilEmail">-</strong>
+</div>
+
+<div class="profile-detail-item">
+    <span>Status Akun</span>
+    <strong id="profilStatus">Pengguna Aktif</strong>
+</div>
+
+
+        </div>
+
+    <!-- CADANGAN DATA MAHASISWA -->
+<div class="dashboard-card" id="fiturCadanganMahasiswa">
+        <h2>Cadangan Data Akademik</h2>
+        <p>
+            Unduh salinan data jadwal, tugas, dan catatan
+            untuk disimpan sebagai cadangan.
+        </p>
+        <button type="button" onclick="eksporData()">
+            Unduh Data EduTrack
+        </button>
+    </div>
+
+    <!-- PEMULIHAN DATA MAHASISWA -->
+<div class="dashboard-card" id="fiturPemulihanMahasiswa">
+    <h2>Pemulihan Data Akademik</h2>
+    <p>
+        Pulihkan jadwal, tugas, dan catatan dari file
+        cadangan EduTrack.
+    </p>
+
+    <input
+        type="file"
+        id="fileImporData"
+        accept=".json,application/json"
+    >
+
+    <button type="button" onclick="imporData()">
+        Pulihkan Data EduTrack
+    </button>
+</div>
+
+<!-- PENGATURAN TAMPILAN SEMUA ROLE -->
+<div class="dashboard-card" id="pengaturanTampilanMAT">
+    <h2>Pengaturan Tampilan</h2>
+    <p>Sesuaikan tampilan EduTrack sesuai kenyamananmu.</p>
+
+    <!-- MODE GELAP -->
+    <button type="button" id="tombolTema" onclick="ubahTema()">
+        🌙 Aktifkan Mode Gelap
+    </button>
+
+    <!-- UKURAN TULISAN -->
+    <div class="font-setting">
+        <label for="ukuranTulisan">Ukuran Tulisan</label>
+
+        <select id="ukuranTulisan" onchange="ubahUkuranTulisan()">
+            <option value="14px">Kecil</option>
+            <option value="16px" selected>Normal</option>
+            <option value="18px">Besar</option>
+            <option value="20px">Sangat Besar</option>
+        </select>
+    </div>
+</div>
+
+</section>
+        </main>
+    </div>
+
+    <!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- JAVASCRIPT MAT -->
+<script type="module" src="script.js"></script>
+</body>
+</html>
